@@ -3,6 +3,7 @@ package extensions;
 import io.appium.java_client.TouchAction;
 import io.appium.java_client.MobileElement;
 import io.appium.java_client.MultiTouchAction;
+import io.appium.java_client.android.AndroidElement;
 import io.appium.java_client.touch.TapOptions;
 import io.appium.java_client.touch.WaitOptions;
 import io.appium.java_client.touch.offset.ElementOption;
@@ -15,14 +16,28 @@ import io.appium.java_client.touch.LongPressOptions;
 
 import java.time.Duration;
 
+import static io.appium.java_client.touch.TapOptions.tapOptions;
+import static io.appium.java_client.touch.WaitOptions.waitOptions;
+import static io.appium.java_client.touch.offset.ElementOption.element;
+import static io.appium.java_client.touch.offset.PointOption.point;
+import static java.time.Duration.ofMillis;
+import static java.time.Duration.ofSeconds;
+
 public class MobileActions extends UIActions {
     @Step("Tap on Element")
     public void tap(MobileElement elem) {
         wait.until(ExpectedConditions.elementToBeClickable(elem));
         TouchAction action = new TouchAction(mobileDriver);
         action.tap((new TapOptions())
-                .withElement(ElementOption.element(elem)))
+                .withElement(element(elem)))
                 .perform();
+    }
+
+    @Step("Tap on element for 250 milliseconds")
+    public void tapByElement (AndroidElement androidElement) {
+        new TouchAction(mobileDriver)
+                .tap(tapOptions().withElement(element(androidElement)))
+                .waitAction(waitOptions(ofMillis(250))).perform();
     }
 
     @Step("Swipe")
@@ -44,20 +59,20 @@ public class MobileActions extends UIActions {
         Dimension dims = driver.manage().window().getSize();
 
         // init start point = center of screen
-        pointOptionStart = PointOption.point(dims.width / 2, dims.height / 2);
+        pointOptionStart = point(dims.width / 2, dims.height / 2);
 
         switch (dir) {
             case DOWN: // center of footer
-                pointOptionEnd = PointOption.point(dims.width / 2, dims.height - edgeBorder);
+                pointOptionEnd = point(dims.width / 2, dims.height - edgeBorder);
                 break;
             case UP: // center of header
-                pointOptionEnd = PointOption.point(dims.width / 2, edgeBorder);
+                pointOptionEnd = point(dims.width / 2, edgeBorder);
                 break;
             case LEFT: // center of left side
-                pointOptionEnd = PointOption.point(edgeBorder, dims.height / 2);
+                pointOptionEnd = point(edgeBorder, dims.height / 2);
                 break;
             case RIGHT: // center of right side
-                pointOptionEnd = PointOption.point(dims.width - edgeBorder, dims.height / 2);
+                pointOptionEnd = point(dims.width - edgeBorder, dims.height / 2);
                 break;
             default:
                 throw new IllegalArgumentException("swipeScreen(): dir: '" + dir + "' NOT supported");
@@ -68,7 +83,7 @@ public class MobileActions extends UIActions {
             new TouchAction(mobileDriver)
                     .press(pointOptionStart)
                     // a bit more reliable when we add small wait
-                    .waitAction(WaitOptions.waitOptions(Duration.ofMillis(PRESS_TIME)))
+                    .waitAction(waitOptions(ofMillis(PRESS_TIME)))
                     .moveTo(pointOptionEnd)
                     .release().perform();
         } catch (Exception e) {
@@ -134,10 +149,91 @@ public class MobileActions extends UIActions {
     public void longPress(MobileElement elem, int duration) {
         TouchAction action = new TouchAction(mobileDriver);
         action.longPress(new LongPressOptions()
-                        .withElement(ElementOption.element(elem))
-                        .withDuration(Duration.ofSeconds(duration)))
+                        .withElement(element(elem))
+                        .withDuration(ofSeconds(duration)))
                 .perform();
     }
+
+    @Step("Tap by coordinates")
+    public void tapByCoordinates (int x,  int y) {
+        new TouchAction(mobileDriver)
+                .tap(point(x,y))
+                .waitAction(waitOptions(ofMillis(250))).perform();
+    }
+
+    @Step("Press by element")
+    public void pressByElement (AndroidElement element, long seconds) {
+        new TouchAction(mobileDriver)
+                .press(element(element))
+                .waitAction(waitOptions(ofSeconds(seconds)))
+                .release()
+                .perform();
+    }
+
+    @Step("Press by coordinates")
+    public void pressByCoordinates (int x, int y, long seconds) {
+        new TouchAction(mobileDriver)
+                .press(point(x,y))
+                .waitAction(waitOptions(ofSeconds(seconds)))
+                .release()
+                .perform();
+    }
+
+    @Step("Horizontal Swipe by percentages")
+    public void horizontalSwipeByPercentage (double startPercentage, double endPercentage, double anchorPercentage) {
+        Dimension size = mobileDriver.manage().window().getSize();
+        int anchor = (int) (size.height * anchorPercentage);
+        int startPoint = (int) (size.width * startPercentage);
+        int endPoint = (int) (size.width * endPercentage);
+
+        new TouchAction(mobileDriver)
+                .press(point(startPoint, anchor))
+                .waitAction(waitOptions(ofMillis(1000)))
+                .moveTo(point(endPoint, anchor))
+                .release().perform();
+    }
+
+    @Step("Vertical Swipe by percentages")
+    public void verticalSwipeByPercentages(double startPercentage, double endPercentage, double anchorPercentage) {
+        Dimension size = mobileDriver.manage().window().getSize();
+        int anchor = (int) (size.width * anchorPercentage);
+        int startPoint = (int) (size.height * startPercentage);
+        int endPoint = (int) (size.height * endPercentage);
+
+        new TouchAction(mobileDriver)
+                .press(point(anchor, startPoint))
+                .waitAction(waitOptions(ofMillis(1000)))
+                .moveTo(point(anchor, endPoint))
+                .release().perform();
+    }
+
+    @Step("Swipe by elements")
+    public void swipeByElements (AndroidElement startElement, AndroidElement endElement) {
+        int startX = startElement.getLocation().getX() + (startElement.getSize().getWidth() / 2);
+        int startY = startElement.getLocation().getY() + (startElement.getSize().getHeight() / 2);
+
+        int endX = endElement.getLocation().getX() + (endElement.getSize().getWidth() / 2);
+        int endY = endElement.getLocation().getY() + (endElement.getSize().getHeight() / 2);
+
+        new TouchAction(mobileDriver)
+                .press(point(startX,startY))
+                .waitAction(waitOptions(ofMillis(1000)))
+                .moveTo(point(endX, endY))
+                .release().perform();
+    }
+
+    @Step("Multitouch action by using an android element")
+    public void multiTouchByElement (AndroidElement androidElement) {
+        TouchAction press = new TouchAction(mobileDriver)
+                .press(element(androidElement))
+                .waitAction(waitOptions(ofSeconds(1)))
+                .release();
+
+        new MultiTouchAction(mobileDriver)
+                .add(press)
+                .perform();
+    }
+
 
     public enum Direction {
         UP,
