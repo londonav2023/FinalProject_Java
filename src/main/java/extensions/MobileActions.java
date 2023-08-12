@@ -34,9 +34,9 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Tap on element for 250 milliseconds")
-    public void tapByElement (AndroidElement androidElement) {
+    public void tapByElement (MobileElement elem) {
         new TouchAction(mobileDriver)
-                .tap(tapOptions().withElement(element(androidElement)))
+                .tap(tapOptions().withElement(element(elem)))
                 .waitAction(waitOptions(ofMillis(250))).perform();
     }
 
@@ -162,9 +162,9 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Press by element")
-    public void pressByElement (AndroidElement element, long seconds) {
+    public void pressByElement (MobileElement elem, long seconds) {
         new TouchAction(mobileDriver)
-                .press(element(element))
+                .press(element(elem))
                 .waitAction(waitOptions(ofSeconds(seconds)))
                 .release()
                 .perform();
@@ -208,12 +208,12 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Swipe by elements")
-    public void swipeByElements (AndroidElement startElement, AndroidElement endElement) {
-        int startX = startElement.getLocation().getX() + (startElement.getSize().getWidth() / 2);
-        int startY = startElement.getLocation().getY() + (startElement.getSize().getHeight() / 2);
+    public void swipeByElements (MobileElement elem1, MobileElement elem2) {
+        int startX = elem1.getLocation().getX() + (elem1.getSize().getWidth() / 2);
+        int startY = elem1.getLocation().getY() + (elem1.getSize().getHeight() / 2);
 
-        int endX = endElement.getLocation().getX() + (endElement.getSize().getWidth() / 2);
-        int endY = endElement.getLocation().getY() + (endElement.getSize().getHeight() / 2);
+        int endX = elem2.getLocation().getX() + (elem2.getSize().getWidth() / 2);
+        int endY = elem2.getLocation().getY() + (elem2.getSize().getHeight() / 2);
 
         new TouchAction(mobileDriver)
                 .press(point(startX,startY))
@@ -223,9 +223,9 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Multitouch action by using an android element")
-    public void multiTouchByElement (AndroidElement androidElement) {
+    public void multiTouchByElement (MobileElement elem) {
         TouchAction press = new TouchAction(mobileDriver)
-                .press(element(androidElement))
+                .press(element(elem))
                 .waitAction(waitOptions(ofSeconds(1)))
                 .release();
 
