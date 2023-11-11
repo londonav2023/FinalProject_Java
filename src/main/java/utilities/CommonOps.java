@@ -71,7 +71,8 @@ public class CommonOps extends Base {
     }
 
     public static WebDriver initChromeDriver(){
-        WebDriverManager.chromedriver().setup();
+        //WebDriverManager.chromedriver().setup(); /* ONLY FOR CHROME VERSION 114 AND DOWN */
+        System.setProperty("webdriver.chrome.driver", "C:\\Automation\\Projects\\FinalProject\\Drivers\\chromedriver.exe"); /* FOR CHROME VERSION 115 AND UP */
         WebDriver driver = new ChromeDriver();
         return driver;
     }

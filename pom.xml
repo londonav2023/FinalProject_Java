@@ -22,16 +22,16 @@
             <version>7.0.0</version>
         </dependency>
 
-<!--        <dependency> &lt;!&ndash; Selenium 3 &ndash;&gt;-->
-<!--            <groupId>org.seleniumhq.selenium</groupId>-->
-<!--            <artifactId>selenium-java</artifactId>-->
-<!--            <version>3.141.59</version>-->
-<!--        </dependency>-->
+        <dependency> <!-- Selenium 3 -->
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>3.141.59</version>
+        </dependency>
 
         <dependency> <!-- Webdrivermanager -->
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
-            <version>5.3.3</version>
+            <version>5.2.0</version>
         </dependency>
 
         <dependency>
