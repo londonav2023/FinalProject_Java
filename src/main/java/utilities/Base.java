@@ -13,6 +13,7 @@ import pageObjects.grafana.ServerAdminMainPage;
 import pageObjects.grafana.ServerAdminMenuPage;
 import pageObjects.grafana.*;
 import pageObjects.mortgage.*;
+import pageObjects.myFitnessPage.MyFitnessPage;
 
 public class Base {
     //General
@@ -38,6 +39,8 @@ public class Base {
     protected static ServerAdminMainPage grafanaServerAdminMain;
     protected static AddNewUserPage grafanaAddNewUser;
     protected static EditUserPage grafanaEditUser;
+
+    protected static MyFitnessPage myFitnessPage;
 
     // Page Objects - Mobile
     protected static pageObjects.mortgage.MainPage mortgageMain;

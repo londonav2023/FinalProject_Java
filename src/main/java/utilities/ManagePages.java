@@ -5,6 +5,7 @@ import pageObjects.grafana.AddNewUserPage;
 import pageObjects.grafana.EditUserPage;
 import pageObjects.grafana.ServerAdminMainPage;
 import pageObjects.grafana.ServerAdminMenuPage;
+import pageObjects.myFitnessPage.MyFitnessPage;
 
 public class ManagePages extends Base{
 
@@ -16,6 +17,10 @@ public class ManagePages extends Base{
         grafanaServerAdminMain = PageFactory.initElements(driver, ServerAdminMainPage.class);
         grafanaAddNewUser = PageFactory.initElements(driver, AddNewUserPage.class);
         grafanaEditUser = PageFactory.initElements(driver, EditUserPage.class);
+    }
+
+    public static void initMyFitness() {
+        myFitnessPage = PageFactory.initElements(driver, MyFitnessPage.class);
     }
 
     public static void initMortgage(){
