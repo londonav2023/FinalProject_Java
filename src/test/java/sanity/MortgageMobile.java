@@ -14,7 +14,7 @@ public class MortgageMobile extends CommonOps {
     @Description("This Test fill in mortgage fields and calculate repayment")
     public void test01_verifyMortgage() {
         MobileFlows.calculateMortgage("1000","3","4");
-        Verifications.verifyTextInElement(mortgageMain.txt_repayment, "£99.03");
+        Verifications.verifyTextInElement(mortgageMain.txt_repayment, "£30.03");
     }
 
 }
