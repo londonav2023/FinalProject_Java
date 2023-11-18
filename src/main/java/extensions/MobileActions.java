@@ -10,8 +10,10 @@ import io.appium.java_client.touch.offset.ElementOption;
 import io.appium.java_client.touch.offset.PointOption;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Dimension;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import io.appium.java_client.touch.LongPressOptions;
+import utilities.CommonOps;
 
 
 import java.time.Duration;
@@ -23,9 +25,15 @@ import static io.appium.java_client.touch.offset.PointOption.point;
 import static java.time.Duration.ofMillis;
 import static java.time.Duration.ofSeconds;
 
-public class MobileActions extends UIActions {
+public class MobileActions extends CommonOps {
+    @Step("Update Text Element")
+    public static void updateText(MobileElement elem, String text) {
+        wait.until((ExpectedConditions.visibilityOf(elem)));
+        elem.sendKeys(text);
+    }
+
     @Step("Tap on Element")
-    public void tap(MobileElement elem) {
+    public static void tap(MobileElement elem) {
         wait.until(ExpectedConditions.elementToBeClickable(elem));
         TouchAction action = new TouchAction(mobileDriver);
         action.tap((new TapOptions())
@@ -34,7 +42,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Double-tap on Element")
-    public void doubleTap(MobileElement elem) {
+    public static void doubleTap(MobileElement elem) {
         wait.until(ExpectedConditions.elementToBeClickable(elem));
         TouchAction action = new TouchAction(mobileDriver);
         action.tap(TapOptions.tapOptions().withElement(ElementOption.element(elem)))
@@ -44,14 +52,14 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Tap on element for 250 milliseconds")
-    public void tapByElement (MobileElement elem) {
+    public static void tapByElement (MobileElement elem) {
         new TouchAction(mobileDriver)
                 .tap(tapOptions().withElement(element(elem)))
                 .waitAction(waitOptions(ofMillis(250))).perform();
     }
 
     @Step("Swipe")
-    public void swipe(Direction dir) {
+    public static void swipe(Direction dir) {
         System.out.println("swipeScreen(): dir: '" + dir + "'"); // always log your actions
 
         // Animation default time:
@@ -110,7 +118,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Pinch Element")
-    public void pinch(MobileElement elem) {
+    public static void pinch(MobileElement elem) {
         wait.until(ExpectedConditions.visibilityOf(elem));
         int x = elem.getLocation().getX() + elem.getSize().getWidth() / 2;
         int y = elem.getLocation().getY() + elem.getSize().getHeight() / 2;
@@ -128,7 +136,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Zoom Element")
-    public void zoom(MobileElement elem) {
+    public static void zoom(MobileElement elem) {
         wait.until(ExpectedConditions.visibilityOf(elem));
         int x = elem.getLocation().getX() + elem.getSize().getWidth() / 2;
         int y = elem.getLocation().getY() + elem.getSize().getHeight() / 2;
@@ -146,7 +154,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Drag and Drop Element")
-    public void dragAndDrop(MobileElement start, MobileElement finish) {
+    public static void dragAndDrop(MobileElement start, MobileElement finish) {
         TouchAction action = new TouchAction(mobileDriver);
         action.press(new ElementOption()
                         .withElement(start))
@@ -156,7 +164,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Long Press Element")
-    public void longPress(MobileElement elem, int duration) {
+    public static void longPress(MobileElement elem, int duration) {
         TouchAction action = new TouchAction(mobileDriver);
         action.longPress(new LongPressOptions()
                         .withElement(element(elem))
@@ -165,14 +173,14 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Tap by coordinates")
-    public void tapByCoordinates (int x,  int y) {
+    public static void tapByCoordinates (int x,  int y) {
         new TouchAction(mobileDriver)
                 .tap(point(x,y))
                 .waitAction(waitOptions(ofMillis(250))).perform();
     }
 
     @Step("Press by element")
-    public void pressByElement (MobileElement elem, long seconds) {
+    public static void pressByElement (MobileElement elem, long seconds) {
         new TouchAction(mobileDriver)
                 .press(element(elem))
                 .waitAction(waitOptions(ofSeconds(seconds)))
@@ -181,7 +189,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Press by coordinates")
-    public void pressByCoordinates (int x, int y, long seconds) {
+    public static void pressByCoordinates (int x, int y, long seconds) {
         new TouchAction(mobileDriver)
                 .press(point(x,y))
                 .waitAction(waitOptions(ofSeconds(seconds)))
@@ -190,7 +198,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Horizontal Swipe by percentages")
-    public void horizontalSwipeByPercentage (double startPercentage, double endPercentage, double anchorPercentage) {
+    public static void horizontalSwipeByPercentage (double startPercentage, double endPercentage, double anchorPercentage) {
         Dimension size = mobileDriver.manage().window().getSize();
         int anchor = (int) (size.height * anchorPercentage);
         int startPoint = (int) (size.width * startPercentage);
@@ -204,7 +212,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Vertical Swipe by percentages")
-    public void verticalSwipeByPercentages(double startPercentage, double endPercentage, double anchorPercentage) {
+    public static void verticalSwipeByPercentages(double startPercentage, double endPercentage, double anchorPercentage) {
         Dimension size = mobileDriver.manage().window().getSize();
         int anchor = (int) (size.width * anchorPercentage);
         int startPoint = (int) (size.height * startPercentage);
@@ -218,7 +226,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Swipe by elements")
-    public void swipeByElements (MobileElement elem1, MobileElement elem2) {
+    public static void swipeByElements (MobileElement elem1, MobileElement elem2) {
         int startX = elem1.getLocation().getX() + (elem1.getSize().getWidth() / 2);
         int startY = elem1.getLocation().getY() + (elem1.getSize().getHeight() / 2);
 
@@ -233,7 +241,7 @@ public class MobileActions extends UIActions {
     }
 
     @Step("Multitouch action by using an android element")
-    public void multiTouchByElement (MobileElement elem) {
+    public static void multiTouchByElement (MobileElement elem) {
         TouchAction press = new TouchAction(mobileDriver)
                 .press(element(elem))
                 .waitAction(waitOptions(ofSeconds(1)))
