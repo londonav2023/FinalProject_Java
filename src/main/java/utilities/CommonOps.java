@@ -65,8 +65,9 @@ public class CommonOps extends Base {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
-        driver.get(getData("url"));
-        ManagePages.initGrafana();
+        driver.get(getData("url2"));
+        //ManagePages.initGrafana();
+        ManagePages.initMyFitness();
         action = new Actions(driver);
     }
 
@@ -141,7 +142,7 @@ public class CommonOps extends Base {
     @AfterMethod
     public void afterMethod() {
         if (getData("PlatformName").equalsIgnoreCase("web"))
-            driver.get(getData("url"));
+            driver.get(getData("url2"));
     }
 
     @BeforeMethod

@@ -3,7 +3,7 @@
     <!-- Timeout -->
     <Timeout>5</Timeout>
     <!-- General -->
-    <PlatformName>mobile</PlatformName>
+    <PlatformName>web</PlatformName>
 
     <!-- Web -->
     <BrowserName>chrome</BrowserName>

@@ -15,7 +15,7 @@ public class UIActions extends CommonOps {
 
     @Step("Click on Element")
     public static void click(WebElement elem) {
-        wait.until(ExpectedConditions.elementToBeClickable(elem));
+        //wait.until(ExpectedConditions.elementToBeClickable(elem));
         elem.click();
     }
 

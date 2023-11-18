@@ -39,7 +39,7 @@ public class Base {
     protected static ServerAdminMainPage grafanaServerAdminMain;
     protected static AddNewUserPage grafanaAddNewUser;
     protected static EditUserPage grafanaEditUser;
-
+    /* My Pages */
     protected static MyFitnessPage myFitnessPage;
 
     // Page Objects - Mobile
