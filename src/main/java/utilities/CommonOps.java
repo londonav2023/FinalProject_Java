@@ -130,12 +130,18 @@ public class CommonOps extends Base {
 
     @AfterClass
     public void closeSession() {
-        driver.quit();
+        if (!getData("PlatformName").equalsIgnoreCase("mobile")) {
+            driver.quit();
+        }
+        else {
+            mobileDriver.quit();
+        }
     }
 
     @AfterMethod
     public void afterMethod() {
-        driver.get(getData("url"));
+        if (getData("PlatformName").equalsIgnoreCase("web"))
+            driver.get(getData("url"));
     }
 
     @BeforeMethod
