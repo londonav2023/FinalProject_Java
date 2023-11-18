@@ -33,6 +33,16 @@ public class MobileActions extends UIActions {
                 .perform();
     }
 
+    @Step("Double-tap on Element")
+    public void doubleTap(MobileElement elem) {
+        wait.until(ExpectedConditions.elementToBeClickable(elem));
+        TouchAction action = new TouchAction(mobileDriver);
+        action.tap(TapOptions.tapOptions().withElement(ElementOption.element(elem)))
+                .waitAction(WaitOptions.waitOptions(Duration.ofMillis(200)))
+                .tap(TapOptions.tapOptions().withElement(ElementOption.element(elem)))
+                .perform();
+    }
+
     @Step("Tap on element for 250 milliseconds")
     public void tapByElement (MobileElement elem) {
         new TouchAction(mobileDriver)
