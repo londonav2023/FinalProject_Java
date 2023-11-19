@@ -11,6 +11,8 @@ import workflows.WebFlows;
 @Listeners(utilities.Listeners.class)
 public class GrafanaWeb extends CommonOps {
 
+
+    //Grafana tests
     @Test(description = "Test01 - Verify Header")
     @Description("This Test login verifies the main header")
     public void test01_verifyHeader() {
@@ -59,4 +61,6 @@ public class GrafanaWeb extends CommonOps {
         UIActions.mouseHover(grafanaLeftMenu.btn_server, grafanaServerAdmin.link_users);
         WebFlows.searchAndVerifyUser(user, shouldExist);
     }
+
+
 }

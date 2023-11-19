@@ -6,6 +6,40 @@ import io.qameta.allure.Step;
 import utilities.CommonOps;
 
 public class WebFlows extends CommonOps {
+    @Step("Business Flow: Close Popup")
+    public static void closePopup(){
+        UIActions.switchToIFrame(myFitnessPage.popupIframe);
+        UIActions.click(myFitnessPage.accept_button);
+        UIActions.switchToMainContent();
+    }
+
+    @Step("Business Flow: Enter Search Value and Press Enter")
+    public static void searchForValue(){
+        UIActions.click(myFitnessPage.search_field);
+        UIActions.TypeValueAndEnter(myFitnessPage.search_field,"swimming");
+    }
+
+    @Step("Business Flow: Click on Desired Link")
+    public static void clickOnLink() throws InterruptedException {
+        UIActions.click(myFitnessPage.link_to_click);
+    }
+
+    @Step("Business Flow: Set Up Popup 'How Many Calories Did I Burn?'")
+    public static void setupPopup() throws InterruptedException {
+        UIActions.click(myFitnessPage.weight_units_dropdown);
+        Thread.sleep(5000);
+    }
+
+
+
+    //Grafana Flows
+    @Step("Business Flow: Get Header Title")
+    public static String getHeaderTitle() {
+        return UIActions.getElementText(myFitnessPage.header);
+    }
+
+
+
     @Step("Business Flow: Login")
     public static void login(String user, String pass) {
         UIActions.updateText(grafanaLogin.txt_username, user);
@@ -41,5 +75,7 @@ public class WebFlows extends CommonOps {
         else
             throw new RuntimeException(("Invalid Expected Output Option in Data Driven testing, Should be exists or not-exist"));
     }
+
+
 
 }

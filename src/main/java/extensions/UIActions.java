@@ -3,7 +3,9 @@ package extensions;
 import com.google.common.util.concurrent.Uninterruptibles;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Alert;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import utilities.CommonOps;
@@ -15,8 +17,24 @@ public class UIActions extends CommonOps {
 
     @Step("Click on Element")
     public static void click(WebElement elem) {
-        //wait.until(ExpectedConditions.elementToBeClickable(elem));
+        wait.until(ExpectedConditions.elementToBeClickable(elem));
         elem.click();
+    }
+
+    @Step("Get Element Text")
+    public static String getElementText(WebElement elem){
+        if(elem.getTagName().equalsIgnoreCase("input")){
+            return elem.getAttribute("value");
+        }
+        else {
+            return elem.getText();
+        }
+    }
+
+    @Step("Enter Value And Press Enter")
+    public static void TypeValueAndEnter(WebElement elem, String keysToSend) {
+        Actions actions = new Actions(driver);
+        actions.sendKeys(elem, keysToSend).sendKeys(Keys.ENTER).build().perform();
     }
 
     @Step("Update Text Element")

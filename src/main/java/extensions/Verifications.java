@@ -11,6 +11,11 @@ import java.util.List;
 import static org.testng.Assert.*;
 
 public class Verifications extends CommonOps {
+    @Step("Verify Values are equals")
+    public static void verifyEqualValues(String actual, String expected) {
+        assertEquals(actual, expected);
+    }
+
     @Step("Verify Text In Element")
     public static void verifyTextInElement(WebElement elem, String expected) {
         wait.until(ExpectedConditions.visibilityOf(elem));
