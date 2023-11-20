@@ -31,10 +31,20 @@ public class UIActions extends CommonOps {
         }
     }
 
-    @Step("Enter Value And Press Enter")
-    public static void TypeValueAndEnter(WebElement elem, String keysToSend) {
+    @Step("Update Text Element And Press Enter")
+    public static void updateTextAndEnter(WebElement elem, String keysToSend) {
         Actions actions = new Actions(driver);
         actions.sendKeys(elem, keysToSend).sendKeys(Keys.ENTER).build().perform();
+    }
+
+    @Step("Delete All in Text Element")
+    // Function to clear text in an input field
+    public static void clearInputField(WebElement elem) {
+        // Select all text in the input field
+        elem.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+
+        // Delete the selected text
+        elem.sendKeys(Keys.DELETE);
     }
 
     @Step("Update Text Element")

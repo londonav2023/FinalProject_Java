@@ -16,12 +16,19 @@ public class MyFitnessWeb extends CommonOps {
         Verifications.verifyEqualValues(WebFlows.getHeaderTitle(), "Calories Burned From Exercise");
     }
 
-    @Test(description = "Test02 - Test Calories burned")
-    @Description("This Test verifies the received Calories burned from Weight and How Long")
-    public void test02_verifyCalories() throws InterruptedException {
-        WebFlows.searchForValue();
+    @Test(description = "Test02 - Test Number of Results")
+    @Description("This Test verifies the number of results for given search value")
+    public void test02_verifyNumberOfResults() {
+        WebFlows.searchForValue("swimming");
+        Verifications.numberOfElements(myFitnessPage.results_rows, 10);
+    }
+
+    @Test(description = "Test03 - Test Calories burned")
+    @Description("This Test verifies the received 'Calories burned' from 'Your Weight' and 'How Long'")
+    public void test03_verifyCalories() {
+        WebFlows.searchForValue("swimming");
         WebFlows.clickOnLink();
         WebFlows.setupPopup();
-
+        Verifications.verifyTextInElement(myFitnessPage.calories_burned_result, "298");
     }
 }

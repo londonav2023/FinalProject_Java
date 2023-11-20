@@ -14,20 +14,23 @@ public class WebFlows extends CommonOps {
     }
 
     @Step("Business Flow: Enter Search Value and Press Enter")
-    public static void searchForValue(){
+    public static void searchForValue(String searchValue){
         UIActions.click(myFitnessPage.search_field);
-        UIActions.TypeValueAndEnter(myFitnessPage.search_field,"swimming");
+        UIActions.updateTextAndEnter(myFitnessPage.search_field, searchValue);
     }
 
     @Step("Business Flow: Click on Desired Link")
-    public static void clickOnLink() throws InterruptedException {
+    public static void clickOnLink() {
         UIActions.click(myFitnessPage.link_to_click);
     }
 
     @Step("Business Flow: Set Up Popup 'How Many Calories Did I Burn?'")
-    public static void setupPopup() throws InterruptedException {
+    public static void setupPopup() {
         UIActions.click(myFitnessPage.weight_units_dropdown);
-        Thread.sleep(5000);
+        UIActions.click(myFitnessPage.kilograms_option);
+        UIActions.clearInputField(myFitnessPage.your_weight_field);
+        UIActions.updateText(myFitnessPage.your_weight_field, "75");
+        UIActions.updateText(myFitnessPage.how_long_field, "34");
     }
 
 
