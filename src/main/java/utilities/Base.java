@@ -12,8 +12,6 @@ import pageObjects.grafana.EditUserPage;
 import pageObjects.grafana.ServerAdminMainPage;
 import pageObjects.grafana.ServerAdminMenuPage;
 import pageObjects.grafana.*;
-import pageObjects.mortgage.*;
-import pageObjects.myFitnessPage.MyFitnessPage;
 
 public class Base {
     //General
@@ -40,8 +38,13 @@ public class Base {
     protected static AddNewUserPage grafanaAddNewUser;
     protected static EditUserPage grafanaEditUser;
     /* My Pages */
-    protected static MyFitnessPage myFitnessPage;
+    protected static pageObjects.myFitnessPal.MainPage myFitnessPalMain;
+    protected static pageObjects.myFitnessPal.HowCaloriesPopup myFitnessPalHowCaloriesPopup;
 
     // Page Objects - Mobile
     protected static pageObjects.mortgage.MainPage mortgageMain;
+    /* My pages */
+    protected static pageObjects.metricConversions.MainPage metricConversionsMain;
+    protected static pageObjects.metricConversions.ConversionPage metricConversionsConversion;
+
 }

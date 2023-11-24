@@ -103,14 +103,15 @@ public class CommonOps extends Base {
     }
     public static void initMobile() {
         dc.setCapability(MobileCapabilityType.UDID, getData("UDID"));
-        dc.setCapability(AndroidMobileCapabilityType.APP_PACKAGE, getData("AppPackage"));
-        dc.setCapability(AndroidMobileCapabilityType.APP_ACTIVITY, getData("AppActivity"));
+        dc.setCapability(AndroidMobileCapabilityType.APP_PACKAGE, getData("AppPackage2"));
+        dc.setCapability(AndroidMobileCapabilityType.APP_ACTIVITY, getData("AppActivity2"));
         try {
             mobileDriver = new AndroidDriver(new URL(getData("AppiumServer")), dc);
         } catch (MalformedURLException e) {
             System.out.println("Can not connect to Appium server, see details: " + e);
         }
-        ManagePages.initMortgage();
+        //ManagePages.initMortgage();
+        ManagePages.initMetricConversions();
         mobileDriver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(mobileDriver, Long.parseLong(getData("Timeout")));
     }
@@ -141,8 +142,14 @@ public class CommonOps extends Base {
 
     @AfterMethod
     public void afterMethod() {
-        if (getData("PlatformName").equalsIgnoreCase("web"))
+        if (!getData("PlatformName").equalsIgnoreCase("mobile")) {
             driver.get(getData("url2"));
+        }
+        else {
+            mobileDriver.resetApp();
+        }
+
+
     }
 
     @BeforeMethod

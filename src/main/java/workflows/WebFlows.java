@@ -8,29 +8,29 @@ import utilities.CommonOps;
 public class WebFlows extends CommonOps {
     @Step("Business Flow: Close Popup")
     public static void closePopup(){
-        UIActions.switchToIFrame(myFitnessPage.popupIframe);
-        UIActions.click(myFitnessPage.accept_button);
+        UIActions.switchToIFrame(myFitnessPalMain.popupIframe);
+        UIActions.click(myFitnessPalMain.accept_button);
         UIActions.switchToMainContent();
     }
 
     @Step("Business Flow: Enter Search Value and Press Enter")
     public static void searchForValue(String searchValue){
-        UIActions.click(myFitnessPage.search_field);
-        UIActions.updateTextAndEnter(myFitnessPage.search_field, searchValue);
+        UIActions.click(myFitnessPalMain.search_field);
+        UIActions.updateTextAndEnter(myFitnessPalMain.search_field, searchValue);
     }
 
     @Step("Business Flow: Click on Desired Link")
     public static void clickOnLink() {
-        UIActions.click(myFitnessPage.link_to_click);
+        UIActions.click(myFitnessPalMain.link_to_click);
     }
 
     @Step("Business Flow: Set Up Popup 'How Many Calories Did I Burn?'")
-    public static void setupPopup() {
-        UIActions.click(myFitnessPage.weight_units_dropdown);
-        UIActions.click(myFitnessPage.kilograms_option);
-        UIActions.clearInputField(myFitnessPage.your_weight_field);
-        UIActions.updateText(myFitnessPage.your_weight_field, "75");
-        UIActions.updateText(myFitnessPage.how_long_field, "34");
+    public static void setupPopup(String weight, String howLong) {
+        UIActions.click(myFitnessPalHowCaloriesPopup.weight_units_dropdown);
+        UIActions.click(myFitnessPalHowCaloriesPopup.kilograms_option);
+        UIActions.clearInputField(myFitnessPalHowCaloriesPopup.your_weight_field);
+        UIActions.updateText(myFitnessPalHowCaloriesPopup.your_weight_field, weight);
+        UIActions.updateText(myFitnessPalHowCaloriesPopup.how_long_field, howLong);
     }
 
 
@@ -38,7 +38,7 @@ public class WebFlows extends CommonOps {
     //Grafana Flows
     @Step("Business Flow: Get Header Title")
     public static String getHeaderTitle() {
-        return UIActions.getElementText(myFitnessPage.header);
+        return UIActions.getElementText(myFitnessPalMain.header);
     }
 
 

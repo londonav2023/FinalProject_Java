@@ -8,7 +8,7 @@ import utilities.CommonOps;
 import workflows.WebFlows;
 
 @Listeners(utilities.Listeners.class)
-public class MyFitnessWeb extends CommonOps {
+public class MyFitnessPalWeb extends CommonOps {
     @Test(description = "Test01 - Test main header text")
     @Description("This Test verifies the main header")
     public void test01_verifyHeader() {
@@ -20,7 +20,7 @@ public class MyFitnessWeb extends CommonOps {
     @Description("This Test verifies the number of results for given search value")
     public void test02_verifyNumberOfResults() {
         WebFlows.searchForValue("swimming");
-        Verifications.numberOfElements(myFitnessPage.results_rows, 10);
+        Verifications.numberOfElements(myFitnessPalMain.results_rows, 10);
     }
 
     @Test(description = "Test03 - Test Calories burned")
@@ -28,7 +28,7 @@ public class MyFitnessWeb extends CommonOps {
     public void test03_verifyCalories() {
         WebFlows.searchForValue("swimming");
         WebFlows.clickOnLink();
-        WebFlows.setupPopup();
-        Verifications.verifyTextInElement(myFitnessPage.calories_burned_result, "298");
+        WebFlows.setupPopup("75", "34");
+        Verifications.verifyTextInElement(myFitnessPalHowCaloriesPopup.calories_burned_result, "298");
     }
 }

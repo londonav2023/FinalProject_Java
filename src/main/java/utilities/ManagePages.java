@@ -1,11 +1,12 @@
 package utilities;
 
+import io.appium.java_client.MobileDriver;
 import org.openqa.selenium.support.PageFactory;
 import pageObjects.grafana.AddNewUserPage;
 import pageObjects.grafana.EditUserPage;
 import pageObjects.grafana.ServerAdminMainPage;
 import pageObjects.grafana.ServerAdminMenuPage;
-import pageObjects.myFitnessPage.MyFitnessPage;
+import pageObjects.metricConversions.ConversionPage;
 
 public class ManagePages extends Base{
 
@@ -20,10 +21,15 @@ public class ManagePages extends Base{
     }
 
     public static void initMyFitness() {
-        myFitnessPage = PageFactory.initElements(driver, MyFitnessPage.class);
+        myFitnessPalMain = PageFactory.initElements(driver, pageObjects.myFitnessPal.MainPage.class);
+        myFitnessPalHowCaloriesPopup = PageFactory.initElements(driver, pageObjects.myFitnessPal.HowCaloriesPopup.class);
     }
 
     public static void initMortgage(){
         mortgageMain = new pageObjects.mortgage.MainPage(mobileDriver);
+    }
+    public static void initMetricConversions(){
+        metricConversionsMain = new pageObjects.metricConversions.MainPage(mobileDriver);
+        metricConversionsConversion = new pageObjects.metricConversions.ConversionPage(mobileDriver);
     }
 }
