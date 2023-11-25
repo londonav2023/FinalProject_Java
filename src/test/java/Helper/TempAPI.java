@@ -18,21 +18,21 @@ public class TempAPI {
         httpRequest = RestAssured.given().auth().preemptive().basic("admin","admin");
 
         //Get Request
-        //response = httpRequest.get("/api/teams/search?name=Kuku");
+        response = httpRequest.get("/api/teams/search");
 
         //Post + Put Request
-        JSONObject params = new JSONObject();
-        params.put("name", "BTeam");
-        params.put("email", "BTeam@kuku.com");
+        //JSONObject params = new JSONObject();
+        //params.put("name", "BTeam");
+        //params.put("email", "BTeam@kuku.com");
 
-        httpRequest.header("Content-Type", "application/json");
+        //httpRequest.header("Content-Type", "application/json");
 
-        httpRequest.body(params.toJSONString());
+        //httpRequest.body(params.toJSONString());
         //response = httpRequest.post("/api/teams");
 
         //response = httpRequest.put("/api/teams/2");
 
-        response = httpRequest.delete("/api/teams/2");
+        //response = httpRequest.delete("/api/teams/2");
 
         response.prettyPrint();
     }

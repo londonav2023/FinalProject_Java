@@ -153,11 +153,18 @@ public class CommonOps extends Base {
     @AfterMethod
     public void afterMethod() {
         if (!getData("PlatformName").equalsIgnoreCase("mobile")) {
-            driver.get(getData("url2"));
+            if(!getData("PlatformName").equalsIgnoreCase("api")) {
+                driver.get(getData("url2"));
+            }
+            else {
+                //DO NOTHING
+            }
         }
         else {
             mobileDriver.resetApp();
         }
+
+
 
 
     }
