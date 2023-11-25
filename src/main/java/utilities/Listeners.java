@@ -24,29 +24,35 @@ public class Listeners extends CommonOps implements ITestListener {
 
     public void onTestSuccess(ITestResult test) {
         System.out.println("---------------------- Test: " + test.getName() + " Passed ------------------");
-        // Stop Recording
-        try {
-            MonteScreenRecorder.stopRecord();
-        } catch (Exception e) {
-            e.printStackTrace();
+
+        if(!getData("PlatformName").equalsIgnoreCase("api")) {
+            // Stop Recording
+            try {
+                MonteScreenRecorder.stopRecord();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            // Delete Recorded File
+            File file = new File("./test-recordings/" + test.getName() + ".avi");
+            if (file.delete())
+                System.out.println("File Deleted Successfully");
+            else
+                System.out.println("Failed to Delete File");
         }
-        // Delete Recorded File
-        File file = new File("./test-recordings/" + test.getName() + ".avi");
-        if (file.delete())
-            System.out.println("File Deleted Successfully");
-        else
-            System.out.println("Failed to Delete File");
     }
 
     public void onTestFailure(ITestResult test) {
         System.out.println("---------------------- Test "  + test.getName() + " Failed ------------------");
-        // Stop Recording
-        try {
-            MonteScreenRecorder.stopRecord();
-        } catch (Exception e) {
-            e.printStackTrace();
+
+        if(!getData("PlatformName").equalsIgnoreCase("api")) {
+            // Stop Recording
+            try {
+                MonteScreenRecorder.stopRecord();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            saveScreenshot();
         }
-        saveScreenshot();
     }
 
     public void onTestFailedButWithinSuccessPercentage(ITestResult arg0) {

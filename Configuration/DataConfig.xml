@@ -3,7 +3,11 @@
     <!-- Timeout -->
     <Timeout>5</Timeout>
     <!-- General -->
-    <PlatformName>mobile</PlatformName>
+    <PlatformName>api</PlatformName>
+
+    <!-- Authorization -->
+    <UserName>admin</UserName>
+    <Password>admin</Password>
 
     <!-- Web -->
     <BrowserName>chrome</BrowserName>
@@ -22,5 +26,9 @@
     <AppActivity2>.SplashActivity</AppActivity2>
 
     <AppiumServer>http://localhost:4723/wd/hub</AppiumServer>
+
+    <!-- API -->
+    <urlAPI>http://localhost:3001/</urlAPI>
+
 
 </Environment>

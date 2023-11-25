@@ -5,6 +5,7 @@ import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.remote.AndroidMobileCapabilityType;
 import io.appium.java_client.remote.MobileCapabilityType;
 import io.github.bonigarcia.wdm.WebDriverManager;
+import io.restassured.RestAssured;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -116,6 +117,11 @@ public class CommonOps extends Base {
         wait = new WebDriverWait(mobileDriver, Long.parseLong(getData("Timeout")));
     }
 
+    public static void initAPI() {
+        RestAssured.baseURI = getData("urlAPI");
+        httpRequest = RestAssured.given().auth().preemptive().basic(getData("UserName"),getData("Password"));
+    }
+
 
     @BeforeClass
     public void startSession() {
@@ -123,6 +129,8 @@ public class CommonOps extends Base {
             initBrowser(getData("BrowserName"));
         else if (getData("PlatformName").equalsIgnoreCase("mobile"))
             initMobile();
+        else if (getData("PlatformName").equalsIgnoreCase("api"))
+            initAPI();
         else
             throw new RuntimeException("Invalid platform name");
 
@@ -132,11 +140,13 @@ public class CommonOps extends Base {
 
     @AfterClass
     public void closeSession() {
-        if (!getData("PlatformName").equalsIgnoreCase("mobile")) {
-            driver.quit();
-        }
-        else {
-            mobileDriver.quit();
+        if(!getData("PlatformName").equalsIgnoreCase("api")) {
+            if (!getData("PlatformName").equalsIgnoreCase("mobile")) {
+                driver.quit();
+            }
+            else {
+                mobileDriver.quit();
+            }
         }
     }
 
@@ -154,12 +164,13 @@ public class CommonOps extends Base {
 
     @BeforeMethod
     public void beforeMethod(Method method) {
-        try {
-            MonteScreenRecorder.startRecord(method.getName());
-        } catch (Exception e) {
-            e.printStackTrace();
+        if(!getData("PlatformName").equalsIgnoreCase("api")) {
+            try {
+                MonteScreenRecorder.startRecord(method.getName());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
-
     }
 
 }

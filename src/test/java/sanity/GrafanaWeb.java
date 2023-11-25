@@ -16,7 +16,7 @@ public class GrafanaWeb extends CommonOps {
     @Test(description = "Test01 - Verify Header")
     @Description("This Test login verifies the main header")
     public void test01_verifyHeader() {
-        WebFlows.login("admin", "admin");
+        WebFlows.login(getData("UserName"), getData("Password"));
         Verifications.verifyTextInElement(grafanaMain.head_Dashboard, "Home Dashboard");
     }
 

@@ -55,4 +55,9 @@ public class Verifications extends CommonOps {
     public static void nonExistanceOfElement(List<WebElement> elements) {
         assertFalse(elements.size() > 0);
     }
+
+    @Step("Verify Text With Text")
+    public static void verifyText(String actual, String expected) {
+        assertEquals(actual, expected);
+    }
 }
