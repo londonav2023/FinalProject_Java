@@ -3,7 +3,7 @@
     <!-- Timeout -->
     <Timeout>5</Timeout>
     <!-- General -->
-    <PlatformName>api</PlatformName>
+    <PlatformName>electron</PlatformName>
 
     <!-- Authorization -->
     <UserName>admin</UserName>
@@ -29,6 +29,10 @@
 
     <!-- API -->
     <urlAPI>http://localhost:3001/</urlAPI>
+
+    <!-- Electron -->
+    <ElectronDriverPath>./Drivers/electron.exe</ElectronDriverPath>
+    <ElectronAppPath>C:/Users/aviad/AppData/Local/Programs/todolist/Todolist.exe</ElectronAppPath>
 
 
 </Environment>
