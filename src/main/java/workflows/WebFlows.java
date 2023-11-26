@@ -3,6 +3,7 @@ package workflows;
 import extensions.UIActions;
 import extensions.Verifications;
 import io.qameta.allure.Step;
+import org.openqa.selenium.Keys;
 import utilities.CommonOps;
 
 public class WebFlows extends CommonOps {
@@ -16,7 +17,8 @@ public class WebFlows extends CommonOps {
     @Step("Business Flow: Enter Search Value and Press Enter")
     public static void searchForValue(String searchValue){
         UIActions.click(myFitnessPalMain.search_field);
-        UIActions.updateTextAndEnter(myFitnessPalMain.search_field, searchValue);
+        UIActions.updateText(myFitnessPalMain.search_field, searchValue);
+        UIActions.insertKey(myFitnessPalMain.search_field, Keys.ENTER);
     }
 
     @Step("Business Flow: Click on Desired Link")
@@ -33,16 +35,7 @@ public class WebFlows extends CommonOps {
         UIActions.updateText(myFitnessPalHowCaloriesPopup.how_long_field, howLong);
     }
 
-
-
     //Grafana Flows
-    @Step("Business Flow: Get Header Title")
-    public static String getHeaderTitle() {
-        return UIActions.getElementText(myFitnessPalMain.header);
-    }
-
-
-
     @Step("Business Flow: Login")
     public static void login(String user, String pass) {
         UIActions.updateText(grafanaLogin.txt_username, user);

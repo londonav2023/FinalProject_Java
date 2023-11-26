@@ -19,6 +19,8 @@ import org.sikuli.script.Screen;
 import org.testng.annotations.*;
 import org.testng.asserts.SoftAssert;
 import org.w3c.dom.Document;
+import workflows.ElectronFlows;
+
 import java.lang.reflect.Method;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -70,7 +72,6 @@ public class CommonOps extends Base {
         driver.get(getData("url2"));
         //ManagePages.initGrafana();
         ManagePages.initMyFitness();
-        action = new Actions(driver);
     }
 
     public static WebDriver initChromeDriver(){
@@ -131,6 +132,8 @@ public class CommonOps extends Base {
         dc.setBrowserName("chrome");
         driver = new ChromeDriver(dc);
         ManagePages.initToDo();
+        driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
+        wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
     }
 
 
@@ -149,6 +152,7 @@ public class CommonOps extends Base {
 
         softAssert = new SoftAssert();
         screen = new Screen();
+        action = new Actions(driver);
     }
 
     @AfterClass
@@ -165,23 +169,23 @@ public class CommonOps extends Base {
 
     @AfterMethod
     public void afterMethod() {
-        if (!getData("PlatformName").equalsIgnoreCase("mobile")) {
-            if(!getData("PlatformName").equalsIgnoreCase("api")) {
-                driver.get(getData("url2"));
-            }
-            else {
-                //DO NOTHING
-            }
+
+        if (getData("PlatformName").equalsIgnoreCase("web")) {
+            driver.get(getData("url2"));
         }
-        else {
+        else if (getData("PlatformName").equalsIgnoreCase("mobile")) {
             mobileDriver.resetApp();
         }
-
-
-
-
+        else if(getData("PlatformName").equalsIgnoreCase("api")) {
+                //DO NOTHING
+        }
+        else if(getData("PlatformName").equalsIgnoreCase("electron")) {
+            ElectronFlows.emptyList();
+        }
+        else {
+            //DO NOTHING
+        }
     }
-
     @BeforeMethod
     public void beforeMethod(Method method) {
         if(!getData("PlatformName").equalsIgnoreCase("api")) {

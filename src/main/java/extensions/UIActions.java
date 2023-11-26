@@ -31,12 +31,6 @@ public class UIActions extends CommonOps {
         }
     }
 
-    @Step("Update Text Element And Press Enter")
-    public static void updateTextAndEnter(WebElement elem, String keysToSend) {
-        Actions actions = new Actions(driver);
-        actions.sendKeys(elem, keysToSend).sendKeys(Keys.ENTER).build().perform();
-    }
-
     @Step("Delete All in Text Element")
     // Function to clear text in an input field
     public static void clearInputField(WebElement elem) {
@@ -62,6 +56,11 @@ public class UIActions extends CommonOps {
         }
     }
 
+    @Step("Insert Key")
+    public static void insertKey(WebElement elem, Keys value) {
+        elem.sendKeys(value);
+    }
+
     @Step("Update DropDown Element")
     public static void updateDropDown(WebElement elem, String text) {
         wait.until((ExpectedConditions.visibilityOf(elem)));
@@ -72,6 +71,11 @@ public class UIActions extends CommonOps {
     @Step("Mouse Hover Element")
     public static void mouseHover(WebElement elem1, WebElement elem2) {
         action.moveToElement(elem1).moveToElement(elem2).click().build().perform();
+    }
+
+    @Step("Mouse Hover Element")
+    public static void mouseHover(WebElement elem1) {
+        action.moveToElement(elem1).click().build().perform();
     }
 
     @Step("Click on OK button to close alert popup")

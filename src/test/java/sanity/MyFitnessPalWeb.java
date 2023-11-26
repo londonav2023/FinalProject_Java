@@ -2,6 +2,7 @@ package sanity;
 
 import extensions.Verifications;
 import io.qameta.allure.Description;
+import org.openqa.selenium.WebElement;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import utilities.CommonOps;
@@ -13,7 +14,7 @@ public class MyFitnessPalWeb extends CommonOps {
     @Description("This Test verifies the main header")
     public void test01_verifyHeader() {
         WebFlows.closePopup();
-        Verifications.verifyEqualValues(WebFlows.getHeaderTitle(), "Calories Burned From Exercise");
+        Verifications.verifyTextInElement(myFitnessPalMain.header, "Calories Burned From Exercise");
     }
 
     @Test(description = "Test02 - Test Number of Results")

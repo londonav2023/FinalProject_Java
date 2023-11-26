@@ -13,4 +13,7 @@ public class MainPage {
 
     @FindBy(how = How.CLASS_NAME, using = "view_2Ow90")
     public List<WebElement> list_tasks;
+
+    @FindBy(how = How.CLASS_NAME, using = "destroy_19w1q")
+    public WebElement btn_x;
 }
