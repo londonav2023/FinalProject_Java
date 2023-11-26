@@ -56,4 +56,7 @@ public class Base {
     protected static pageObjects.metricConversions.MainPage metricConversionsMain;
     protected static pageObjects.metricConversions.ConversionPage metricConversionsConversion;
 
+    // Page Objects - Electron
+    protected static pageObjects.todo.MainPage todoMain;
+
 }

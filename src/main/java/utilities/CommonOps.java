@@ -130,7 +130,7 @@ public class CommonOps extends Base {
         dc.setCapability("chromeOptions", opt);
         dc.setBrowserName("chrome");
         driver = new ChromeDriver(dc);
-        // TODO add manage pages call
+        ManagePages.initToDo();
     }
 
 

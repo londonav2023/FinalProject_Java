@@ -32,4 +32,8 @@ public class ManagePages extends Base{
         metricConversionsMain = new pageObjects.metricConversions.MainPage(mobileDriver);
         metricConversionsConversion = new pageObjects.metricConversions.ConversionPage(mobileDriver);
     }
+    public static void initToDo(){
+        todoMain = PageFactory.initElements(driver, pageObjects.todo.MainPage.class);
+    }
+
 }
