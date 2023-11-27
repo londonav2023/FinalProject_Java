@@ -4,6 +4,7 @@ import com.google.common.util.concurrent.Uninterruptibles;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.remote.AndroidMobileCapabilityType;
 import io.appium.java_client.remote.MobileCapabilityType;
+import io.appium.java_client.windows.WindowsDriver;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import io.restassured.RestAssured;
 import org.openqa.selenium.WebDriver;
@@ -72,6 +73,7 @@ public class CommonOps extends Base {
         driver.get(getData("url2"));
         //ManagePages.initGrafana();
         ManagePages.initMyFitness();
+        action = new Actions(driver);
     }
 
     public static WebDriver initChromeDriver(){
@@ -117,6 +119,7 @@ public class CommonOps extends Base {
         ManagePages.initMetricConversions();
         mobileDriver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(mobileDriver, Long.parseLong(getData("Timeout")));
+        action = new Actions(driver);
     }
 
     public static void initAPI() {
@@ -134,6 +137,19 @@ public class CommonOps extends Base {
         ManagePages.initToDo();
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
+        action = new Actions(driver);
+    }
+
+    public static void initDesktop() {
+        dc.setCapability("app", getData("CalculatorApp"));
+        try {
+            driver = new WindowsDriver(new URL(getData("AppiumServerDesktop")), dc);
+        } catch (Exception e) {
+            System.out.println("Can not Connect to Appium Server, See Details: " + e);
+        }
+        driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
+        wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
+        ManagePages.initCalculator();
     }
 
 
@@ -147,12 +163,13 @@ public class CommonOps extends Base {
             initAPI();
         else if (getData("PlatformName").equalsIgnoreCase("electron"))
             initElectron();
+        else if (getData("PlatformName").equalsIgnoreCase("desktop"))
+            initDesktop();
         else
             throw new RuntimeException("Invalid platform name");
 
         softAssert = new SoftAssert();
         screen = new Screen();
-        action = new Actions(driver);
     }
 
     @AfterClass

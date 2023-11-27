@@ -1,15 +1,14 @@
 package sanity;
 
-import com.google.common.util.concurrent.Uninterruptibles;
 import extensions.Verifications;
 import io.qameta.allure.Description;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import utilities.CommonOps;
 import workflows.ElectronFlows;
-import workflows.WebFlows;
 
-import java.util.concurrent.TimeUnit;
 
+@Listeners(utilities.Listeners.class)
 public class TodoListElectron extends CommonOps {
 
     @Test(description = "Test01 - Add And Verify New Task")
@@ -25,7 +24,7 @@ public class TodoListElectron extends CommonOps {
         ElectronFlows.addNewTask("Learn Java");
         ElectronFlows.addNewTask("Learn C#");
         ElectronFlows.addNewTask("Learn Python");
-        Verifications.verifyNumber(ElectronFlows.getNumberOfTasks(), 22);
+        Verifications.verifyNumber(ElectronFlows.getNumberOfTasks(), 3);
     }
 
 }

@@ -3,7 +3,7 @@
     <!-- Timeout -->
     <Timeout>5</Timeout>
     <!-- General -->
-    <PlatformName>electron</PlatformName>
+    <PlatformName>desktop</PlatformName>
 
     <!-- Authorization -->
     <UserName>admin</UserName>
@@ -34,5 +34,8 @@
     <ElectronDriverPath>./Drivers/electron.exe</ElectronDriverPath>
     <ElectronAppPath>C:/Users/aviad/AppData/Local/Programs/todolist/Todolist.exe</ElectronAppPath>
 
+    <!-- Desktop -->
+    <CalculatorApp>Microsoft.WindowsCalculator_8wekyb3d8bbwe!App</CalculatorApp>
+    <AppiumServerDesktop>http://127.0.0.1:4723</AppiumServerDesktop>
 
 </Environment>
