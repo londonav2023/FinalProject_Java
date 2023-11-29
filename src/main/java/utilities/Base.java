@@ -17,6 +17,10 @@ import pageObjects.grafana.ServerAdminMainPage;
 import pageObjects.grafana.ServerAdminMenuPage;
 import pageObjects.grafana.*;
 
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
 public class Base {
     //General
     protected static WebDriverWait wait;
@@ -37,6 +41,10 @@ public class Base {
     protected static JSONObject params = new JSONObject();
     protected static JsonPath jp;
 
+    // Database
+    protected static Connection con;
+    protected static Statement stmt;
+    protected static ResultSet rs;
 
     // Page objects - Web
     protected static LoginPage grafanaLogin;
