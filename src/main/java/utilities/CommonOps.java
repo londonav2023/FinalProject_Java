@@ -170,6 +170,7 @@ public class CommonOps extends Base {
 
         softAssert = new SoftAssert();
         screen = new Screen();
+        ManageDB.openConnection(getData("DBURL"),getData("DBUserName"),getData("DBPassword"));
     }
 
     @AfterClass
