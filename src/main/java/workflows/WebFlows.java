@@ -1,10 +1,13 @@
 package workflows;
 
+import extensions.DBActions;
 import extensions.UIActions;
 import extensions.Verifications;
 import io.qameta.allure.Step;
 import org.openqa.selenium.Keys;
 import utilities.CommonOps;
+
+import java.util.List;
 
 public class WebFlows extends CommonOps {
     @Step("Business Flow: Close Popup")
@@ -40,6 +43,16 @@ public class WebFlows extends CommonOps {
     public static void login(String user, String pass) {
         UIActions.updateText(grafanaLogin.txt_username, user);
         UIActions.updateText(grafanaLogin.txt_password, pass);
+        UIActions.click(grafanaLogin.btn_login);
+        UIActions.click(grafanaLogin.btn_skip);
+    }
+
+    @Step("Business Flow: Login to Grafana with DB Credentials")
+    public static void loginDB() {
+        String query = "SELECT name, password FROM Employees WHERE id = '3'";
+        List<String> cred = DBActions.getCredentials(query);
+        UIActions.updateText(grafanaLogin.txt_username, cred.get(0));
+        UIActions.updateText(grafanaLogin.txt_password, cred.get(1));
         UIActions.click(grafanaLogin.btn_login);
         UIActions.click(grafanaLogin.btn_skip);
     }

@@ -1,5 +1,6 @@
 package extensions;
 
+import io.qameta.allure.Step;
 import utilities.CommonOps;
 
 import java.sql.SQLException;
@@ -8,6 +9,7 @@ import java.util.List;
 
 public class DBActions extends CommonOps {
 
+    @Step("Get Credentails from Database")
     public static List<String> getCredentials(String query) {
         List<String> credentials = new ArrayList<String>();
         try {
