@@ -25,6 +25,11 @@ public class ManagePages extends Base{
         myFitnessPalHowCaloriesPopup = PageFactory.initElements(driver, pageObjects.myFitnessPal.HowCaloriesPopup.class);
     }
 
+    public static void initSauceDemo() {
+        sauceDemoLogin = PageFactory.initElements(driver, pageObjects.sauceDemo.LoginPage.class);
+        sauceDemoMain = PageFactory.initElements(driver, pageObjects.sauceDemo.MainPage.class);
+    }
+
     public static void initMortgage(){
         mortgageMain = new pageObjects.mortgage.MainPage(mobileDriver);
     }

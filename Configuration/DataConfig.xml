@@ -3,7 +3,7 @@
     <!-- Timeout -->
     <Timeout>5</Timeout>
     <!-- General -->
-    <PlatformName>web</PlatformName>
+    <PlatformName>electron</PlatformName>
 
     <!-- Authorization -->
     <UserName>admin</UserName>
@@ -13,6 +13,7 @@
     <BrowserName>chrome</BrowserName>
     <url>http://localhost:3001/</url>
     <url2>https://www.myfitnesspal.com/exercise/lookup/</url2>
+    <url3>https://www.saucedemo.com/</url3>
     <ImageRepo>C:\\Automation\\Projects\\FinalProject\\ImageRepository\\</ImageRepo>
 
     <!-- Data Driven Testing -->

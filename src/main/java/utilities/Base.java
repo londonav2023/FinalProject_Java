@@ -58,6 +58,10 @@ public class Base {
     protected static pageObjects.myFitnessPal.MainPage myFitnessPalMain;
     protected static pageObjects.myFitnessPal.HowCaloriesPopup myFitnessPalHowCaloriesPopup;
 
+    protected static pageObjects.sauceDemo.LoginPage sauceDemoLogin;
+
+    protected static pageObjects.sauceDemo.MainPage sauceDemoMain;
+
     // Page Objects - Mobile
     protected static pageObjects.mortgage.MainPage mortgageMain;
     /* My pages */

@@ -10,6 +10,7 @@ import utilities.CommonOps;
 import java.util.List;
 
 public class WebFlows extends CommonOps {
+    /* My Flows */
     @Step("Business Flow: Close Popup")
     public static void closePopup(){
         UIActions.switchToIFrame(myFitnessPalMain.popupIframe);
@@ -36,6 +37,21 @@ public class WebFlows extends CommonOps {
         UIActions.clearInputField(myFitnessPalHowCaloriesPopup.your_weight_field);
         UIActions.updateText(myFitnessPalHowCaloriesPopup.your_weight_field, weight);
         UIActions.updateText(myFitnessPalHowCaloriesPopup.how_long_field, howLong);
+    }
+
+    @Step("Business Flow: Login to Swag Labs")
+    public static void loginSauce(String user, String pass) {
+        UIActions.updateText(sauceDemoLogin.txt_username, user);
+        UIActions.updateText(sauceDemoLogin.txt_password, pass);
+        UIActions.click(sauceDemoLogin.btn_login);
+    }
+
+    @Step("Business Flow: Login to Swag Labs with DB Credentials")
+    public static void loginSauceDB(String query) {
+        List<String> cred = DBActions.getCredentials(query);
+        UIActions.updateText(sauceDemoLogin.txt_username, cred.get(0));
+        UIActions.updateText(sauceDemoLogin.txt_password, cred.get(1));
+        UIActions.click(sauceDemoLogin.btn_login);
     }
 
     //Grafana Flows

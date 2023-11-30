@@ -17,12 +17,32 @@ public class ElectronFlows extends CommonOps {
         return todoMain.list_tasks.size();
     }
 
+
+
     @Step("Empty Lists From Tasks")
     public static void emptyList() {
         for (int i = 0 ; i < getNumberOfTasks(); i++) {
             UIActions.mouseHover(todoMain.btn_x);
         }
 
+    }
+
+    @Step("Click on color dropdown button")
+    public static void selectColorFromDropdown() {
+        UIActions.click(todoMain.btn_colors);
+        UIActions.click(todoMain.btn_color_green);
+
+    }
+
+    @Step("Get Color Params")
+    public static String getColorParams(String elem) {
+        // Find the index of " : " and " ; "
+        int colonIndex = elem.indexOf(":");
+        int semicolonIndex = elem.indexOf(";");
+
+        // Extract the substring between " : " and " ; "
+        String extractedSubstring = elem.substring(colonIndex + 2, semicolonIndex).trim();
+        return extractedSubstring;
     }
 
 

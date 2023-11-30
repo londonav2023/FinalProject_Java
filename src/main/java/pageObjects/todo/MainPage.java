@@ -16,4 +16,19 @@ public class MainPage {
 
     @FindBy(how = How.CLASS_NAME, using = "destroy_19w1q")
     public WebElement btn_x;
+
+    @FindBy(how = How.CLASS_NAME, using = "topWrapper_2caNE")
+    public WebElement btn_colors;
+
+    @FindBy(how = How.CLASS_NAME, using = "tag_21fhY")
+    public WebElement colors_list;
+
+    @FindBy(how = How.XPATH, using = "//span[@style= 'background: rgb(114, 204, 87);']")
+    public WebElement btn_color_green;
+
+    @FindBy(how = How.CLASS_NAME, using = "tag_3u4he")
+    public WebElement color_in_todo;
+
+    @FindBy(how = How.CLASS_NAME, using = "dateFormatted_3GjaR")
+    public WebElement txt_date;
 }

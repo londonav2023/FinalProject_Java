@@ -70,9 +70,10 @@ public class CommonOps extends Base {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
-        driver.get(getData("url"));
-        ManagePages.initGrafana();
-        //ManagePages.initMyFitness();
+        driver.get(getData("url3"));
+        //ManagePages.initGrafana();
+        ManagePages.initMyFitness();
+        ManagePages.initSauceDemo();
         action = new Actions(driver);
     }
 
@@ -190,7 +191,7 @@ public class CommonOps extends Base {
     public void afterMethod() {
 
         if (getData("PlatformName").equalsIgnoreCase("web")) {
-            driver.get(getData("url"));
+            driver.get(getData("url3"));
         }
         else if (getData("PlatformName").equalsIgnoreCase("mobile")) {
             mobileDriver.resetApp();
