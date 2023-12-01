@@ -124,8 +124,9 @@ public class CommonOps extends Base {
     }
 
     public static void initAPI() {
-        RestAssured.baseURI = getData("urlAPI");
-        httpRequest = RestAssured.given().auth().preemptive().basic(getData("UserName"),getData("Password"));
+        RestAssured.baseURI = getData("urlAPI2");
+        httpRequest = RestAssured.given();
+        //httpRequest = RestAssured.given().auth().preemptive().basic(getData("UserName"),getData("Password"));
     }
 
     public static void initElectron() {

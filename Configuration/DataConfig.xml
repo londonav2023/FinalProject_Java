@@ -3,7 +3,7 @@
     <!-- Timeout -->
     <Timeout>5</Timeout>
     <!-- General -->
-    <PlatformName>electron</PlatformName>
+    <PlatformName>web</PlatformName>
 
     <!-- Authorization -->
     <UserName>admin</UserName>
@@ -30,6 +30,7 @@
 
     <!-- API -->
     <urlAPI>http://localhost:3001/</urlAPI>
+    <urlAPI2>https://reqres.in/</urlAPI2>
 
     <!-- Electron -->
     <ElectronDriverPath>./Drivers/electron.exe</ElectronDriverPath>
