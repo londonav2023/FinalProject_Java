@@ -70,7 +70,7 @@ public class CommonOps extends Base {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
-        driver.get(getData("url3"));
+        driver.get(getData("url2"));
         //ManagePages.initGrafana();
         ManagePages.initMyFitness();
         ManagePages.initSauceDemo();
@@ -156,16 +156,18 @@ public class CommonOps extends Base {
 
 
     @BeforeClass
-    public void startSession() {
-        if(getData("PlatformName").equalsIgnoreCase("web"))
+    @Parameters({"PlatformName"})
+    public void startSession(String PlatformName) {
+        platform = PlatformName;
+        if(platform.equalsIgnoreCase("web"))
             initBrowser(getData("BrowserName"));
-        else if (getData("PlatformName").equalsIgnoreCase("mobile"))
+        else if (platform.equalsIgnoreCase("mobile"))
             initMobile();
-        else if (getData("PlatformName").equalsIgnoreCase("api"))
+        else if (platform.equalsIgnoreCase("api"))
             initAPI();
-        else if (getData("PlatformName").equalsIgnoreCase("electron"))
+        else if (platform.equalsIgnoreCase("electron"))
             initElectron();
-        else if (getData("PlatformName").equalsIgnoreCase("desktop"))
+        else if (platform.equalsIgnoreCase("desktop"))
             initDesktop();
         else
             throw new RuntimeException("Invalid platform name");
@@ -178,8 +180,8 @@ public class CommonOps extends Base {
     @AfterClass
     public void closeSession() {
         ManageDB.closeConnection();
-        if(!getData("PlatformName").equalsIgnoreCase("api")) {
-            if (!getData("PlatformName").equalsIgnoreCase("mobile")) {
+        if(!platform.equalsIgnoreCase("api")) {
+            if (!platform.equalsIgnoreCase("mobile")) {
                 driver.quit();
             }
             else {
@@ -191,16 +193,16 @@ public class CommonOps extends Base {
     @AfterMethod
     public void afterMethod() {
 
-        if (getData("PlatformName").equalsIgnoreCase("web")) {
-            driver.get(getData("url3"));
+        if (platform.equalsIgnoreCase("web")) {
+            driver.get(getData("url2"));
         }
-        else if (getData("PlatformName").equalsIgnoreCase("mobile")) {
+        else if (platform.equalsIgnoreCase("mobile")) {
             mobileDriver.resetApp();
         }
-        else if(getData("PlatformName").equalsIgnoreCase("api")) {
+        else if(platform.equalsIgnoreCase("api")) {
                 //DO NOTHING
         }
-        else if(getData("PlatformName").equalsIgnoreCase("electron")) {
+        else if(platform.equalsIgnoreCase("electron")) {
             ElectronFlows.emptyList();
         }
         else {
@@ -209,7 +211,7 @@ public class CommonOps extends Base {
     }
     @BeforeMethod
     public void beforeMethod(Method method) {
-        if(!getData("PlatformName").equalsIgnoreCase("api")) {
+        if(!platform.equalsIgnoreCase("api")) {
             try {
                 MonteScreenRecorder.startRecord(method.getName());
             } catch (Exception e) {
