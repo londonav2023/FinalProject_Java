@@ -2,7 +2,7 @@
 <Environment>
     <!-- Timeout -->
     <Timeout>5</Timeout>
-    <PlatformName>web</PlatformName>
+<!--    <PlatformName>web</PlatformName>-->
 
     <!-- Authorization -->
     <UserName>admin</UserName>

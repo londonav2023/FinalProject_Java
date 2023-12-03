@@ -5,10 +5,10 @@
         <parameter name="PlatformName" value="web" />
         <classes>
             <class name="sanity.MyFitnessPalWeb">
-                <methods>
-                    <include name="test01_verifyHeader" />
-                    <include name="test02_verifyNumberOfResults" />
-                </methods>
+<!--                <methods>-->
+<!--                    <include name="test01_verifyHeader" />-->
+<!--                    <include name="test02_verifyNumberOfResults" />-->
+<!--                </methods>-->
             </class>
         </classes>
     </test>

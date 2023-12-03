@@ -19,7 +19,7 @@
         <dependency> <!-- TestNG : DELETE scope FROM DEPENDENCY !!-->
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
-            <version>7.5</version>
+            <version>7.4.0</version>
         </dependency>
 
         <dependency> <!-- Selenium 3 -->
