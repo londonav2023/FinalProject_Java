@@ -7,15 +7,12 @@ import utilities.CommonOps;
 
 public class ApiActions extends CommonOps {
 
-    /* My Actions */
     @Step("Get Data From Server")
     public static Response get(String paramValues) {
         response = httpRequest.get(paramValues);
         response.prettyPrint();
         return response;
     }
-
-    /* Grafana API Actions */
 
     @Step("Extract Value From JSON Format")
     public static String extractFromJSON(Response response, String path) {

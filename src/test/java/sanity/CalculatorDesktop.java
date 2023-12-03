@@ -6,11 +6,11 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import utilities.CommonOps;
 import workflows.DesktopFlows;
-import workflows.ElectronFlows;
 
 @Listeners(utilities.Listeners.class)
 public class CalculatorDesktop extends CommonOps {
 
+    // Test to verify the addition command
     @Test(description = "Test01 - Verify Addition Command")
     @Description("This Test Verifies the Addition Command")
     public void test01_verifyAdditionCommand() {
@@ -18,6 +18,7 @@ public class CalculatorDesktop extends CommonOps {
         Verifications.verifyTextInElement(calcMain.field_result, "Display is 9");
     }
 
+    // Test to verify the subtraction command
     @Test(description = "Test02 - Verify Subtraction Command")
     @Description("This Test Verifies the Subtraction Command")
     public void test02_verifySubtractionCommand() {
@@ -25,6 +26,7 @@ public class CalculatorDesktop extends CommonOps {
         Verifications.verifyTextInElement(calcMain.field_result, "Display is 2");
     }
 
+    // Test to verify the multiply by command
     @Test(description = "Test03 - Verify Multiply By Command")
     @Description("This Test Verifies the Multiply By Command")
     public void test03_verifyMultiplyByCommand() {
@@ -32,6 +34,7 @@ public class CalculatorDesktop extends CommonOps {
         Verifications.verifyTextInElement(calcMain.field_result, "Display is 54");
     }
 
+    // Test to verify the divide by command
     @Test(description = "Test04 - Verify Divide By Command")
     @Description("This Test Verifies the Divide By Command")
     public void test04_verifyDivideByCommand() {

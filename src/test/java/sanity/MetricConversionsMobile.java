@@ -6,8 +6,11 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import utilities.CommonOps;
 import workflows.MobileFlows;
+
 @Listeners(utilities.Listeners.class)
 public class MetricConversionsMobile extends CommonOps {
+
+    // Test for verifying temperature conversion results
     @Test(description = "Test01 - Test temperature conversion results")
     @Description("This Test checks the received answer from converting fahrenheit to celsius")
     public void test01_verifyTemperature() {
@@ -17,6 +20,7 @@ public class MetricConversionsMobile extends CommonOps {
         Verifications.verifyTextInElement(metricConversionsConversion.txt_answer, "90℉= 32.22222℃");
     }
 
+    // Test for verifying length conversion results
     @Test(description = "Test02 - Test length conversion results")
     @Description("This Test checks the received answer from converting miles to kilometers")
     public void test02_verifyLength() {
@@ -26,9 +30,10 @@ public class MetricConversionsMobile extends CommonOps {
         Verifications.verifyTextInElement(metricConversionsConversion.txt_answer, "9000mi= 14,484.1km");
     }
 
+    // Test for verifying weight conversion results
     @Test(description = "Test03 - Test weight conversion results")
     @Description("This Test checks the received answer from converting kilograms to pounds")
-    public void test02_verifyWeight() {
+    public void test03_verifyWeight() {
         MobileFlows.selectUnits(metricConversionsMain.weight_option, metricConversionsMain.kilograms_option, metricConversionsMain.pounds_option);
         MobileFlows.FillFromField("75");
         MobileFlows.TapOnConvert();

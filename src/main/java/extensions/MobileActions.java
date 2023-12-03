@@ -26,12 +26,15 @@ import static java.time.Duration.ofMillis;
 import static java.time.Duration.ofSeconds;
 
 public class MobileActions extends CommonOps {
+
+    // Update text in a mobile element
     @Step("Update Text Element")
     public static void updateText(MobileElement elem, String text) {
         wait.until((ExpectedConditions.visibilityOf(elem)));
         elem.sendKeys(text);
     }
 
+    // Perform a tap action on a mobile element
     @Step("Tap on Element")
     public static void tap(MobileElement elem) {
         wait.until(ExpectedConditions.elementToBeClickable(elem));
@@ -41,6 +44,7 @@ public class MobileActions extends CommonOps {
                 .perform();
     }
 
+    // Perform a double-tap action on a mobile element
     @Step("Double-tap on Element")
     public static void doubleTap(MobileElement elem) {
         wait.until(ExpectedConditions.elementToBeClickable(elem));
@@ -51,6 +55,7 @@ public class MobileActions extends CommonOps {
                 .perform();
     }
 
+    // Perform a tap action on a mobile element for a specific duration
     @Step("Tap on element for 250 milliseconds")
     public static void tapByElement (MobileElement elem) {
         new TouchAction(mobileDriver)
@@ -58,6 +63,7 @@ public class MobileActions extends CommonOps {
                 .waitAction(waitOptions(ofMillis(250))).perform();
     }
 
+    // Perform a swipe action in a specified direction
     @Step("Swipe")
     public static void swipe(Direction dir) {
         System.out.println("swipeScreen(): dir: '" + dir + "'"); // always log your actions
@@ -117,6 +123,7 @@ public class MobileActions extends CommonOps {
         }
     }
 
+    // Perform a pinch action on a mobile element
     @Step("Pinch Element")
     public static void pinch(MobileElement elem) {
         wait.until(ExpectedConditions.visibilityOf(elem));
@@ -135,6 +142,7 @@ public class MobileActions extends CommonOps {
         action.add(finger1).add(finger2).perform();
     }
 
+    // Perform a zoom action on a mobile element
     @Step("Zoom Element")
     public static void zoom(MobileElement elem) {
         wait.until(ExpectedConditions.visibilityOf(elem));
@@ -153,6 +161,7 @@ public class MobileActions extends CommonOps {
         action.add(finger1).add(finger2).perform();
     }
 
+    // Perform a drag and drop action between two mobile elements
     @Step("Drag and Drop Element")
     public static void dragAndDrop(MobileElement start, MobileElement finish) {
         TouchAction action = new TouchAction(mobileDriver);
@@ -163,6 +172,7 @@ public class MobileActions extends CommonOps {
                 .perform();
     }
 
+    // Perform a long press action on a mobile element
     @Step("Long Press Element")
     public static void longPress(MobileElement elem, int duration) {
         TouchAction action = new TouchAction(mobileDriver);
@@ -172,6 +182,8 @@ public class MobileActions extends CommonOps {
                 .perform();
     }
 
+
+    // Perform a tap action on the specified coordinates
     @Step("Tap by coordinates")
     public static void tapByCoordinates (int x,  int y) {
         new TouchAction(mobileDriver)
@@ -179,6 +191,7 @@ public class MobileActions extends CommonOps {
                 .waitAction(waitOptions(ofMillis(250))).perform();
     }
 
+    // Perform a press action on the specified element for a specific duration
     @Step("Press by element")
     public static void pressByElement (MobileElement elem, long seconds) {
         new TouchAction(mobileDriver)
@@ -188,6 +201,7 @@ public class MobileActions extends CommonOps {
                 .perform();
     }
 
+    // Perform a press action on the specified coordinates for a specific duration
     @Step("Press by coordinates")
     public static void pressByCoordinates (int x, int y, long seconds) {
         new TouchAction(mobileDriver)
@@ -197,6 +211,7 @@ public class MobileActions extends CommonOps {
                 .perform();
     }
 
+    // Perform a horizontal swipe action based on percentages of the screen dimensions
     @Step("Horizontal Swipe by percentages")
     public static void horizontalSwipeByPercentage (double startPercentage, double endPercentage, double anchorPercentage) {
         Dimension size = mobileDriver.manage().window().getSize();
@@ -211,6 +226,7 @@ public class MobileActions extends CommonOps {
                 .release().perform();
     }
 
+    // Perform a vertical swipe action based on percentages of the screen dimensions
     @Step("Vertical Swipe by percentages")
     public static void verticalSwipeByPercentages(double startPercentage, double endPercentage, double anchorPercentage) {
         Dimension size = mobileDriver.manage().window().getSize();
@@ -225,6 +241,7 @@ public class MobileActions extends CommonOps {
                 .release().perform();
     }
 
+    // Perform a swipe action from one element to another
     @Step("Swipe by elements")
     public static void swipeByElements (MobileElement elem1, MobileElement elem2) {
         int startX = elem1.getLocation().getX() + (elem1.getSize().getWidth() / 2);
@@ -240,6 +257,7 @@ public class MobileActions extends CommonOps {
                 .release().perform();
     }
 
+    // Perform a multitouch action using an Android element
     @Step("Multitouch action by using an android element")
     public static void multiTouchByElement (MobileElement elem) {
         TouchAction press = new TouchAction(mobileDriver)
