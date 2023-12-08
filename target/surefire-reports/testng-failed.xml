@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Web Suite]" guice-stage="DEVELOPMENT" verbose="0">
+  <test thread-count="5" name="Web Tests(failed)" verbose="0">
+    <parameter name="PlatformName" value="desktop"/>
+    <classes>
+      <class name="sanity.CalculatorDesktop">
+        <methods>
+          <include name="beforeMethod"/>
+          <include name="test03_verifyMultiplyByCommand"/>
+          <include name="test04_verifyDivideByCommand"/>
+          <include name="afterMethod"/>
+          <include name="closeSession"/>
+          <include name="test02_verifySubtractionCommand"/>
+          <include name="startSession"/>
+          <include name="test01_verifyAdditionCommand"/>
+        </methods>
+      </class> <!-- sanity.CalculatorDesktop -->
+    </classes>
+  </test> <!-- Web Tests(failed) -->
+</suite> <!-- Failed suite [Web Suite] -->

@@ -1,0 +1,46 @@
+# Created at 2023-12-06T06:14:13.942
+TestSet has not finished before stream error has appeared >> initializing exit by non-null configuration: DEFAULT
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(DataInputStream.java:210)
+	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:385)
+	at org.apache.maven.surefire.booter.MasterProcessCommand.decode(MasterProcessCommand.java:115)
+	at org.apache.maven.surefire.booter.CommandReader$CommandRunnable.run(CommandReader.java:391)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+
+# Created at 2023-12-06T06:14:14.236
+Unexpected IOException: 8,1,sanity.TodoListElectron,afterMethod(sanity.TodoListElectron),null,java.net.ConnectException: Failed to connect to localhost/[0:0:0:0:0:0:0:1]:28892\000ABuild info: version: '3.141.59'\002C revision: 'e82be7d358'\002C time: '2018-11-14T08:17:03'\000ASystem info: host: 'AVIADL_LAPTOP'\002C ip: '192.168.31.206'\002C os.name: 'Windows 11'\002C os.arch: 'amd64'\002C os.version: '10.0'\002C java.version: '21.0.1'\000ADriver info: driver.version: RemoteWebDriver,null,java.net.ConnectException: Failed to connect to localhost/[0:0:0:0:0:0:0:1]:28892\000ABuild info: version: '3.141.59'\002C revision: 'e82be7d358'\002C time: '2018-11-14T08:17:03'\000ASystem info: host: 'AVIADL_LAPTOP'\002C ip: '192.168.31.206'\002C os.name: 'Windows 11'\002C os.arch: 'amd64'\002C os.version: '10.0'\002C java.version: '21.0.1'\000ADriver info: driver.version: RemoteWebDriver,TodoListElectron>CommonOps.afterMethod:206 \00BB WebDriver java.net.ConnectExcepti...,org.openqa.selenium.WebDriverException: \000Ajava.net.ConnectException: Failed to connect to localhost/[0:0:0:0:0:0:0:1]:28892\000ABuild info: version: '3.141.59'\002C revision: 'e82be7d358'\002C time: '2018-11-14T08:17:03'\000ASystem info: host: 'AVIADL_LAPTOP'\002C ip: '192.168.31.206'\002C os.name: 'Windows 11'\002C os.arch: 'amd64'\002C os.version: '10.0'\002C java.version: '21.0.1'\000ADriver info: driver.version: RemoteWebDriver\000ACaused by: java.net.ConnectException: Failed to connect to localhost/[0:0:0:0:0:0:0:1]:28892\000ACaused by: java.net.ConnectException: Connection refused: no further information\000A
+
+
+# Created at 2023-12-06T06:14:14.260
+Unexpected IOException: 9,1,sanity.TodoListElectron,beforeMethod(sanity.TodoListElectron),null,null,null
+
+
+# Created at 2023-12-06T06:14:14.272
+Unexpected IOException with stream: ---------------------- Starting Test: test04_verifyDateIsToday------------------
+
+
+# Created at 2023-12-06T06:14:14.275
+Unexpected IOException: 5,1,sanity.TodoListElectron,test04_verifyDateIsToday(sanity.TodoListElectron),sanity.TodoListElectron,null,null
+
+
+# Created at 2023-12-06T06:14:14.282
+Unexpected IOException with stream: ---------------------- Skipping test: test04_verifyDateIsToday------------------
+
+
+# Created at 2023-12-06T06:14:14.285
+Unexpected IOException: 9,1,sanity.TodoListElectron,test04_verifyDateIsToday(sanity.TodoListElectron),null,java.net.ConnectException: Failed to connect to localhost/[0:0:0:0:0:0:0:1]:28892\000ABuild info: version: '3.141.59'\002C revision: 'e82be7d358'\002C time: '2018-11-14T08:17:03'\000ASystem info: host: 'AVIADL_LAPTOP'\002C ip: '192.168.31.206'\002C os.name: 'Windows 11'\002C os.arch: 'amd64'\002C os.version: '10.0'\002C java.version: '21.0.1'\000ADriver info: driver.version: RemoteWebDriver,null
+
+
+# Created at 2023-12-06T06:14:14.293
+Unexpected IOException: 9,1,sanity.TodoListElectron,afterMethod(sanity.TodoListElectron),null,null,null
+
+
+# Created at 2023-12-06T06:14:14.298
+Unexpected IOException: 9,1,sanity.TodoListElectron,closeSession(sanity.TodoListElectron),null,null,null
+
+
+# Created at 2023-12-06T06:14:14.301
+Unexpected IOException with stream: ---------------------- Ending Execution ------------------
+
+
