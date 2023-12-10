@@ -25,4 +25,25 @@ public class SauceDemoWebDB extends CommonOps {
         WebFlows.loginSauceDB("SELECT username, password FROM Users WHERE id = '3'" );
         Verifications.verifyTextInElement(sauceDemoMain.txt_app_logo, "Swag Labs");
     }
+
+    @Test(description = "Test03 - Verify Count In Products Table")
+    @Description("This Test login verifies how many products are in Products table (using DB)")
+    public void test03_verifyCountProducts() {
+        String resultFromDB = WebFlows.loginDbReturnCred("SELECT COUNT(*) FROM Products" );
+        Verifications.verifyEqualValues(resultFromDB, "8");
+    }
+
+    @Test(description = "Test04 - Verify If Product Is In Products Table")
+    @Description("This Test login verifies if product is in Products table (using DB, and the product name)")
+    public void test04_verifyAvailableProduct() {
+        String resultFromDB = WebFlows.loginDbReturnCred("SELECT product_name FROM Products WHERE product_name = 'pesek_zman'" );
+        Verifications.verifyEqualValues(resultFromDB, "pesek_zman");
+    }
+
+    @Test(description = "Test04 - Verify If Sum Of Products Is Equal In Products Table")
+    @Description("This Test login verifies if sum of three products is equal in Products table (using DB, and the product names: pesek_zman, taami, mekupelet)")
+    public void test05_verifySumOfProducts() {
+        String resultFromDB = WebFlows.loginDbReturnCred("SELECT SUM(price) FROM products WHERE product_name IN ('taami', 'pesek_zman','mekupelet')" );
+        Verifications.verifyEqualValues(resultFromDB, "20.6");
+    }
 }

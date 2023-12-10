@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Failed suite [Web Suite]" guice-stage="DEVELOPMENT" verbose="0">
-  <test thread-count="5" name="Mobile Tests(failed)" verbose="0">
-    <parameter name="PlatformName" value="mobile"/>
+  <test thread-count="5" name="Web Tests(failed)" verbose="0">
+    <parameter name="PlatformName" value="web"/>
     <classes>
-      <class name="sanity.MetricConversionsMobile">
+      <class name="sanity.MyFitnessPalWeb">
         <methods>
+          <include name="test03_verifyCalories"/>
           <include name="beforeMethod"/>
-          <include name="test01_verifyTemperature"/>
+          <include name="test01_verifyHeader"/>
+          <include name="test02_verifyNumberOfResults"/>
           <include name="afterMethod"/>
           <include name="closeSession"/>
           <include name="startSession"/>
-          <include name="test02_verifyLength"/>
-          <include name="test03_verifyWeight"/>
         </methods>
-      </class> <!-- sanity.MetricConversionsMobile -->
+      </class> <!-- sanity.MyFitnessPalWeb -->
     </classes>
-  </test> <!-- Mobile Tests(failed) -->
+  </test> <!-- Web Tests(failed) -->
 </suite> <!-- Failed suite [Web Suite] -->

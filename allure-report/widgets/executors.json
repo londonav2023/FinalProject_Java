@@ -1,1 +1,1 @@
-[{"name":"Jenkins","type":"jenkins","url":"http://localhost:9090/","buildOrder":6,"buildName":"Sanity Tests Mobile #6","buildUrl":"http://localhost:9090/job/Sanity%20Tests%20Mobile/6/","reportName":"AllureReport","reportUrl":"http://localhost:9090/job/Sanity%20Tests%20Mobile/6/allure"}]
+[{"name":"Jenkins","type":"jenkins","url":"http://localhost:9090/","buildOrder":13,"buildName":"Sanity Tests Web #13","buildUrl":"http://localhost:9090/job/Sanity%20Tests%20Web/13/","reportName":"AllureReport","reportUrl":"http://localhost:9090/job/Sanity%20Tests%20Web/13/allure"}]

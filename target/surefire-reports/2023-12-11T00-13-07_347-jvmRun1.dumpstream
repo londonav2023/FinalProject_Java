@@ -1,0 +1,30 @@
+# Created at 2023-12-11T00:13:59.255
+TestSet has not finished before stream error has appeared >> initializing exit by non-null configuration: DEFAULT
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(DataInputStream.java:210)
+	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:385)
+	at org.apache.maven.surefire.booter.MasterProcessCommand.decode(MasterProcessCommand.java:115)
+	at org.apache.maven.surefire.booter.CommandReader$CommandRunnable.run(CommandReader.java:391)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+
+# Created at 2023-12-11T00:14:00.320
+Unexpected IOException with stream: ---------------------- Test test03_verifyCalories Failed ------------------
+
+
+# Created at 2023-12-11T00:14:00.430
+Unexpected IOException with stream: file stop recording
+
+
+# Created at 2023-12-11T00:14:00.605
+Unexpected IOException: 8,1,sanity.MyFitnessPalWeb,test03_verifyCalories(sanity.MyFitnessPalWeb),null,Expected condition failed: waiting for element to be clickable: Proxy element for: DefaultElementLocator 'By.name: searchInput' (tried for 5 second(s) with 500 milliseconds interval),null,Expected condition failed: waiting for element to be clickable: Proxy element for: DefaultElementLocator 'By.name: searchInput' (tried for 5 second(s) with 500 milliseconds interval),MyFitnessPalWeb.test03_verifyCalories:34 \00BB Timeout Expected condition failed: ...,org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: Proxy element for: DefaultElementLocator 'By.name: searchInput' (tried for 5 second(s) with 500 milliseconds interval)\000A\0009at sanity.MyFitnessPalWeb.test03_verifyCalories(MyFitnessPalWeb.java:34)\000ACaused by: org.openqa.selenium.NoSuchElementException: \000Ano such element: Unable to locate element: {"method":"css selector"\002C"selector":"*[name='searchInput']"}\000A  (Session info: chrome=120.0.6099.71)\000AFor documentation on this error\002C please visit: https://www.seleniumhq.org/exceptions/no_such_element.html\000ABuild info: version: '3.141.59'\002C revision: 'e82be7d358'\002C time: '2018-11-14T08:17:03'\000ASystem info: host: 'AVIADL_LAPTOP'\002C ip: '192.168.31.206'\002C os.name: 'Windows 11'\002C os.arch: 'amd64'\002C os.version: '10.0'\002C java.version: '21.0.1'\000ADriver info: org.openqa.selenium.chrome.ChromeDriver\000ACapabilities {acceptInsecureCerts: false\002C browserName: chrome\002C browserVersion: 120.0.6099.71\002C chrome: {chromedriverVersion: 120.0.6099.71 (9729082fe617...\002C userDataDir: C:\005CUsers\005Caviad\005CAppData\005CLoca...}\002C fedcm:accounts: true\002C goog:chromeOptions: {debuggerAddress: localhost:51002}\002C javascriptEnabled: true\002C networkConnectionEnabled: false\002C pageLoadStrategy: normal\002C platform: WINDOWS\002C platformName: WINDOWS\002C proxy: Proxy()\002C setWindowRect: true\002C strictFileInteractability: false\002C timeouts: {implicit: 0\002C pageLoad: 300000\002C script: 30000}\002C unhandledPromptBehavior: dismiss and notify\002C webauthn:extension:credBlob: true\002C webauthn:extension:largeBlob: true\002C webauthn:extension:minPinLength: true\002C webauthn:extension:prf: true\002C webauthn:virtualAuthenticators: true}\000ASession ID: 523cd8a7f15936355da8e610e68063e1\000A*** Element info: {Using=name\002C value=searchInput}\000A\0009at sanity.MyFitnessPalWeb.test03_verifyCalories(MyFitnessPalWeb.java:34)\000A
+
+
+# Created at 2023-12-11T00:14:00.967
+Unexpected IOException with stream: ---------------------- Ending Execution ------------------
+
+
+# Created at 2023-12-11T00:14:01.179
+Unexpected IOException: 2,1,org.apache.maven.surefire.testng.TestNGXmlTestSuite,TestSuite,null,null,null
+
+

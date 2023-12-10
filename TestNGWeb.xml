@@ -4,7 +4,8 @@
     <test name="Web Tests">
         <parameter name="PlatformName" value="web" />
         <classes>
-            <class name="sanity.MyFitnessPalWeb">
+<!--            <class name="sanity.MyFitnessPalWeb">-->
+            <class name="sanity.SauceDemoWebDB">
 <!--                <methods>-->
 <!--                    <include name="test01_verifyHeader" />-->
 <!--                    <include name="test02_verifyNumberOfResults" />-->

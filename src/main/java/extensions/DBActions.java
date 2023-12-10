@@ -9,7 +9,7 @@ import java.util.List;
 
 public class DBActions extends CommonOps {
 
-    @Step("Get Credentails from Database")
+    @Step("Get Results from Database")
     public static List<String> getCredentials(String query) {
         List<String> credentials = new ArrayList<String>();
         try {
@@ -22,4 +22,20 @@ public class DBActions extends CommonOps {
         }
         return credentials;
     }
+
+    @Step("Get One Result from Database")
+    public static String getCredential(String query) {
+        String credential = new String();
+        try {
+            rs = stmt.executeQuery(query);
+            rs.next();
+            credential = rs.getString(1);
+        } catch (Exception e) {
+            System.out.println("Error Occurred while Printing Table Data, See Details: " + e);
+        }
+        return credential;
+    }
+
+
+
 }

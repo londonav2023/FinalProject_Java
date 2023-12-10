@@ -54,6 +54,12 @@ public class WebFlows extends CommonOps {
         UIActions.click(sauceDemoLogin.btn_login);
     }
 
+    @Step("Business Flow: Get Single DB Credential")
+    public static String loginDbReturnCred(String query) {
+        String result = DBActions.getCredential(query);
+        return result;
+    }
+
     //Grafana Flows
     @Step("Business Flow: Login")
     public static void login(String user, String pass) {
