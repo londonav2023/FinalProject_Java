@@ -51,7 +51,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Web_Suite" class="navigator-link ">
-                    <span>C:\Automation\Projects\FinalProject\TestNGWeb.xml</span>
+                    <span>C:\Automation\Projects\FinalProject\TestNGMobile.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -104,17 +104,17 @@
                     <div class="method-list-content passed suite-Web_Suite">
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MyFitnessPalWeb" class="method navigator-link" hash-for-method="test01_verifyHeader">test01_verifyHeader</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MetricConversionsMobile" class="method navigator-link" hash-for-method="test01_verifyTemperature">test01_verifyTemperature</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MyFitnessPalWeb" class="method navigator-link" hash-for-method="test02_verifyNumberOfResults">test02_verifyNumberOfResults</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MetricConversionsMobile" class="method navigator-link" hash-for-method="test02_verifyLength">test02_verifyLength</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MyFitnessPalWeb" class="method navigator-link" hash-for-method="test03_verifyCalories">test03_verifyCalories</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MetricConversionsMobile" class="method navigator-link" hash-for-method="test03_verifyWeight">test03_verifyWeight</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content passed suite-Web_Suite -->
@@ -132,34 +132,34 @@
           <div class="suite-Web_Suite-class-passed">
             <div class="main-panel-header rounded-window-top">
               <img src="passed.png"/>
-              <span class="class-name">sanity.MyFitnessPalWeb</span>
+              <span class="class-name">sanity.MetricConversionsMobile</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="test01_verifyHeader">
-                  </a> <!-- test01_verifyHeader -->
-                  <span class="method-name">test01_verifyHeader</span>
+                  <a name="test01_verifyTemperature">
+                  </a> <!-- test01_verifyTemperature -->
+                  <span class="method-name">test01_verifyTemperature</span>
                   <em>
-(Test01 - Test main header text)                  </em>
+(Test01 - Test temperature conversion results)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="test02_verifyNumberOfResults">
-                  </a> <!-- test02_verifyNumberOfResults -->
-                  <span class="method-name">test02_verifyNumberOfResults</span>
+                  <a name="test02_verifyLength">
+                  </a> <!-- test02_verifyLength -->
+                  <span class="method-name">test02_verifyLength</span>
                   <em>
-(Test02 - Test Number of Results)                  </em>
+(Test02 - Test length conversion results)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="test03_verifyCalories">
-                  </a> <!-- test03_verifyCalories -->
-                  <span class="method-name">test03_verifyCalories</span>
+                  <a name="test03_verifyWeight">
+                  </a> <!-- test03_verifyWeight -->
+                  <span class="method-name">test03_verifyWeight</span>
                   <em>
-(Test03 - Test Calories burned)                  </em>
+(Test03 - Test weight conversion results)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
@@ -167,19 +167,19 @@
         </div> <!-- panel Web_Suite -->
         <div panel-name="test-xml-Web_Suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Automation\Projects\FinalProject\TestNGWeb.xml</span>
+            <span class="header-content">C:\Automation\Projects\FinalProject\TestNGMobile.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
 &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;!DOCTYPE suite SYSTEM &quot;https://testng.org/testng-1.0.dtd&quot;&gt;
 &lt;suite name=&quot;Web Suite&quot; guice-stage=&quot;DEVELOPMENT&quot; verbose=&quot;0&quot;&gt;
-  &lt;test thread-count=&quot;5&quot; name=&quot;Web Tests&quot; verbose=&quot;0&quot;&gt;
-    &lt;parameter name=&quot;PlatformName&quot; value=&quot;web&quot;/&gt;
+  &lt;test thread-count=&quot;5&quot; name=&quot;Mobile Tests&quot; verbose=&quot;0&quot;&gt;
+    &lt;parameter name=&quot;PlatformName&quot; value=&quot;mobile&quot;/&gt;
     &lt;classes&gt;
-      &lt;class name=&quot;sanity.MyFitnessPalWeb&quot;/&gt;
+      &lt;class name=&quot;sanity.MetricConversionsMobile&quot;/&gt;
     &lt;/classes&gt;
-  &lt;/test&gt; &lt;!-- Web Tests --&gt;
+  &lt;/test&gt; &lt;!-- Mobile Tests --&gt;
 &lt;/suite&gt; &lt;!-- Web Suite --&gt;
             </pre>
           </div> <!-- main-panel-content rounded-window-bottom -->
@@ -191,7 +191,7 @@
           <div class="main-panel-content rounded-window-bottom">
             <ul>
               <li>
-                <span class="test-name">Web Tests (1 class)</span>
+                <span class="test-name">Mobile Tests (1 class)</span>
               </li>
             </ul>
           </div> <!-- main-panel-content rounded-window-bottom -->
@@ -219,22 +219,22 @@ data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
 data.addRows(3);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'test03_verifyCalories')
-data.setCell(0, 2, 'sanity.MyFitnessPalWeb')
-data.setCell(0, 3, 3477);
+data.setCell(0, 1, 'test02_verifyLength')
+data.setCell(0, 2, 'sanity.MetricConversionsMobile')
+data.setCell(0, 3, 11235);
 data.setCell(1, 0, 1)
-data.setCell(1, 1, 'test02_verifyNumberOfResults')
-data.setCell(1, 2, 'sanity.MyFitnessPalWeb')
-data.setCell(1, 3, 2152);
+data.setCell(1, 1, 'test03_verifyWeight')
+data.setCell(1, 2, 'sanity.MetricConversionsMobile')
+data.setCell(1, 3, 10473);
 data.setCell(2, 0, 2)
-data.setCell(2, 1, 'test01_verifyHeader')
-data.setCell(2, 2, 'sanity.MyFitnessPalWeb')
-data.setCell(2, 3, 966);
+data.setCell(2, 1, 'test01_verifyTemperature')
+data.setCell(2, 2, 'sanity.MetricConversionsMobile')
+data.setCell(2, 3, 10118);
 window.suiteTableData['Web_Suite']= { tableData: data, tableDiv: 'times-div-Web_Suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 6 seconds</span>
+              <span class="suite-total-time">Total running time: 31 seconds</span>
               <div id="times-div-Web_Suite">
               </div> <!-- times-div-Web_Suite -->
             </div> <!-- times-div -->
@@ -260,50 +260,50 @@ return data;
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="chronological-class">
-              <div class="chronological-class-name">sanity.MyFitnessPalWeb</div> <!-- chronological-class-name -->
+              <div class="chronological-class-name">sanity.MetricConversionsMobile</div> <!-- chronological-class-name -->
               <div class="configuration-class before">
-                <span class="method-name">startSession(web)</span>
+                <span class="method-name">startSession(mobile)</span>
                 <span class="method-start">0 ms</span>
               </div> <!-- configuration-class before -->
               <div class="configuration-method before">
-                <span class="method-name">beforeMethod(public void sanity.MyFitnessPalWeb.test01_verifyHeader())</span>
-                <span class="method-start">6587 ms</span>
+                <span class="method-name">beforeMethod(public void sanity.MetricConversionsMobile.test01_verifyTemperature())</span>
+                <span class="method-start">6082 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">test01_verifyHeader</span>
-                <span class="method-start">7064 ms</span>
+                <span class="method-name">test01_verifyTemperature</span>
+                <span class="method-start">6302 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">afterMethod</span>
-                <span class="method-start">8281 ms</span>
+                <span class="method-start">16570 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">beforeMethod(public void sanity.MyFitnessPalWeb.test02_verifyNumberOfResults())</span>
-                <span class="method-start">8834 ms</span>
+                <span class="method-name">beforeMethod(public void sanity.MetricConversionsMobile.test02_verifyLength())</span>
+                <span class="method-start">20800 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">test02_verifyNumberOfResults</span>
-                <span class="method-start">8845 ms</span>
+                <span class="method-name">test02_verifyLength</span>
+                <span class="method-start">20814 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">afterMethod</span>
-                <span class="method-start">11094 ms</span>
+                <span class="method-start">32175 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">beforeMethod(public void sanity.MyFitnessPalWeb.test03_verifyCalories())</span>
-                <span class="method-start">11664 ms</span>
+                <span class="method-name">beforeMethod(public void sanity.MetricConversionsMobile.test03_verifyWeight())</span>
+                <span class="method-start">36626 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">test03_verifyCalories</span>
-                <span class="method-start">11673 ms</span>
+                <span class="method-name">test03_verifyWeight</span>
+                <span class="method-start">36634 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">afterMethod</span>
-                <span class="method-start">15234 ms</span>
+                <span class="method-start">47226 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-class after">
                 <span class="method-name">closeSession</span>
-                <span class="method-start">15844 ms</span>
+                <span class="method-start">51501 ms</span>
               </div> <!-- configuration-class after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->
