@@ -1,104 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="4" passed="4" failed="0" skipped="0">
+<testng-results ignored="0" total="3" passed="3" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2023-12-08T12:26:39 IST" name="Web Suite" finished-at="2023-12-08T12:26:55 IST" duration-ms="16539">
+  <suite started-at="2023-12-10T22:36:32 IST" name="Web Suite" finished-at="2023-12-10T22:37:26 IST" duration-ms="54321">
     <groups>
     </groups>
-    <test started-at="2023-12-08T12:26:39 IST" name="Web Tests" finished-at="2023-12-08T12:26:55 IST" duration-ms="16539">
-      <class name="sanity.TodoListElectron">
-        <test-method is-config="true" signature="startSession(java.lang.String)[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:39 IST" name="startSession" finished-at="2023-12-08T12:26:45 IST" duration-ms="6255" status="PASS">
+    <test started-at="2023-12-10T22:36:32 IST" name="Mobile Tests" finished-at="2023-12-10T22:37:26 IST" duration-ms="54321">
+      <class name="sanity.MetricConversionsMobile">
+        <test-method is-config="true" signature="startSession(java.lang.String)[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:36:32 IST" name="startSession" finished-at="2023-12-10T22:36:38 IST" duration-ms="6063" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[electron]]>
+                <![CDATA[mobile]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- startSession -->
-        <test-method is-config="true" signature="beforeMethod(java.lang.reflect.Method)[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:45 IST" name="beforeMethod" finished-at="2023-12-08T12:26:45 IST" duration-ms="171" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(java.lang.reflect.Method)[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:36:38 IST" name="beforeMethod" finished-at="2023-12-10T22:36:38 IST" duration-ms="88" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[public void sanity.TodoListElectron.test01_addAndVerifyNewTask()]]>
+                <![CDATA[public void sanity.MetricConversionsMobile.test01_verifyTemperature()]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="test01_addAndVerifyNewTask()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:45 IST" name="test01_addAndVerifyNewTask" description="Test01 - Add And Verify New Task" finished-at="2023-12-08T12:26:46 IST" duration-ms="1055" status="PASS">
+        <test-method signature="test01_verifyTemperature()[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:36:38 IST" name="test01_verifyTemperature" description="Test01 - Test temperature conversion results" finished-at="2023-12-10T22:36:48 IST" duration-ms="10118" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- test01_addAndVerifyNewTask -->
-        <test-method is-config="true" signature="afterMethod()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:47 IST" name="afterMethod" finished-at="2023-12-08T12:26:52 IST" duration-ms="5240" status="PASS">
+        </test-method> <!-- test01_verifyTemperature -->
+        <test-method is-config="true" signature="afterMethod()[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:36:48 IST" name="afterMethod" finished-at="2023-12-10T22:36:52 IST" duration-ms="4228" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(java.lang.reflect.Method)[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:52 IST" name="beforeMethod" finished-at="2023-12-08T12:26:52 IST" duration-ms="9" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(java.lang.reflect.Method)[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:36:52 IST" name="beforeMethod" finished-at="2023-12-10T22:36:52 IST" duration-ms="11" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[public void sanity.TodoListElectron.test02_addAndVerifyNewTasks()]]>
+                <![CDATA[public void sanity.MetricConversionsMobile.test02_verifyLength()]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="test02_addAndVerifyNewTasks()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:52 IST" name="test02_addAndVerifyNewTasks" description="Test02 - Add And Verify New Tasks" finished-at="2023-12-08T12:26:53 IST" duration-ms="1090" status="PASS">
+        <test-method signature="test02_verifyLength()[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:36:52 IST" name="test02_verifyLength" description="Test02 - Test length conversion results" finished-at="2023-12-10T22:37:04 IST" duration-ms="11235" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- test02_addAndVerifyNewTasks -->
-        <test-method is-config="true" signature="afterMethod()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:53 IST" name="afterMethod" finished-at="2023-12-08T12:26:53 IST" duration-ms="235" status="PASS">
+        </test-method> <!-- test02_verifyLength -->
+        <test-method is-config="true" signature="afterMethod()[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:37:04 IST" name="afterMethod" finished-at="2023-12-10T22:37:08 IST" duration-ms="4450" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(java.lang.reflect.Method)[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:53 IST" name="beforeMethod" finished-at="2023-12-08T12:26:53 IST" duration-ms="10" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(java.lang.reflect.Method)[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:37:08 IST" name="beforeMethod" finished-at="2023-12-10T22:37:08 IST" duration-ms="8" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[public void sanity.TodoListElectron.test03_addAndVerifyNewTaskColor()]]>
+                <![CDATA[public void sanity.MetricConversionsMobile.test03_verifyWeight()]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="test03_addAndVerifyNewTaskColor()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:53 IST" name="test03_addAndVerifyNewTaskColor" description="Test03 - Add And Verify New Task&#039;s Color" finished-at="2023-12-08T12:26:54 IST" duration-ms="719" status="PASS">
+        <test-method signature="test03_verifyWeight()[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:37:08 IST" name="test03_verifyWeight" description="Test03 - Test weight conversion results" finished-at="2023-12-10T22:37:19 IST" duration-ms="10473" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- test03_addAndVerifyNewTaskColor -->
-        <test-method is-config="true" signature="afterMethod()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:54 IST" name="afterMethod" finished-at="2023-12-08T12:26:54 IST" duration-ms="192" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(java.lang.reflect.Method)[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:54 IST" name="beforeMethod" finished-at="2023-12-08T12:26:54 IST" duration-ms="13" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[public void sanity.TodoListElectron.test04_verifyDateIsToday()]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="test04_verifyDateIsToday()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:54 IST" name="test04_verifyDateIsToday" description="Test04 - Verify Today&#039;s Date On Opening" finished-at="2023-12-08T12:26:55 IST" duration-ms="41" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- test04_verifyDateIsToday -->
-        <test-method is-config="true" signature="afterMethod()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:55 IST" name="afterMethod" finished-at="2023-12-08T12:26:55 IST" duration-ms="168" status="PASS">
+        </test-method> <!-- test03_verifyWeight -->
+        <test-method is-config="true" signature="afterMethod()[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:37:19 IST" name="afterMethod" finished-at="2023-12-10T22:37:23 IST" duration-ms="4272" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="closeSession()[pri:0, instance:sanity.TodoListElectron@66c83fc8]" started-at="2023-12-08T12:26:55 IST" name="closeSession" finished-at="2023-12-08T12:26:55 IST" duration-ms="114" status="PASS">
+        <test-method is-config="true" signature="closeSession()[pri:0, instance:sanity.MetricConversionsMobile@1976f537]" started-at="2023-12-10T22:37:23 IST" name="closeSession" finished-at="2023-12-10T22:37:26 IST" duration-ms="2787" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- closeSession -->
-      </class> <!-- sanity.TodoListElectron -->
-    </test> <!-- Web Tests -->
+      </class> <!-- sanity.MetricConversionsMobile -->
+    </test> <!-- Mobile Tests -->
   </suite> <!-- Web Suite -->
 </testng-results>
