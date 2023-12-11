@@ -10,7 +10,7 @@ import utilities.CommonOps;
 import java.util.List;
 
 public class WebFlows extends CommonOps {
-    /* My Flows */
+    /* My Web and DB Flows */
     @Step("Business Flow: Close Popup")
     public static void closePopup(){
         UIActions.switchToIFrame(myFitnessPalMain.popupIframe);
@@ -54,14 +54,14 @@ public class WebFlows extends CommonOps {
         UIActions.click(sauceDemoLogin.btn_login);
     }
 
-    @Step("Business Flow: Get Single DB Credential")
-    public static String loginDbReturnCred(String query) {
+    @Step("Business Flow: Get Single Result From DB")
+    public static String loginDbReturnOneResult(String query) {
         String result = DBActions.getCredential(query);
         return result;
     }
 
-    //Grafana Flows
-    @Step("Business Flow: Login")
+    //Example Grafana Web and DB Flows
+    @Step("Business Flow: Login to Grafana")
     public static void login(String user, String pass) {
         UIActions.updateText(grafanaLogin.txt_username, user);
         UIActions.updateText(grafanaLogin.txt_password, pass);

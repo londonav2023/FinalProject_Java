@@ -8,6 +8,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 
+
+/* ///////ManageDDT Class: For functions to use CSV file as Data-Driven Tests /////////// */
 public class ManageDDT extends CommonOps{
 
     @DataProvider(name = "data-provider-users")
@@ -15,6 +17,7 @@ public class ManageDDT extends CommonOps{
         return getDataFromCSV(getData("DDTFile"));
     }
 
+    /* This function is used to read the CSV file */
     public static List<String> readCSV(String csvFile) {
         List<String> lines = null;
         File file = new File(csvFile);
@@ -26,6 +29,7 @@ public class ManageDDT extends CommonOps{
         return lines;
     }
 
+    /* This function is used to retrieve data from CSV file  */
     public static Object[][] getDataFromCSV(String filePath) {
         Object[][] data = new Object[3][2];
         List<String> csvData = readCSV(filePath);

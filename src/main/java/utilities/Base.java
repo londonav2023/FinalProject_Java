@@ -21,6 +21,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
+/* Base Class: Stores all variables and classes to be implemented in child classes */
 public class Base {
     //General
     protected static WebDriverWait wait;

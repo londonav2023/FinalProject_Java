@@ -6,20 +6,21 @@ import org.openqa.selenium.Keys;
 import utilities.CommonOps;
 
 public class ElectronFlows extends CommonOps {
-    @Step("Add New Task to the List")
+    /* Example Electron flows */
+    @Step("Business Flow: Add New Task to the List")
     public static void addNewTask(String taskName) {
         UIActions.updateText(todoMain.txt_create,taskName);
         UIActions.insertKey(todoMain.txt_create, Keys.RETURN);
     }
 
-    @Step("Count and Return Number of Tasks in List")
+    @Step("Business Flow:  Count and Return Number of Tasks in List")
     public static int getNumberOfTasks() {
         return todoMain.list_tasks.size();
     }
 
 
 
-    @Step("Empty Lists From Tasks")
+    @Step("Business Flow: Empty Lists From Tasks")
     public static void emptyList() {
         for (int i = 0 ; i < getNumberOfTasks(); i++) {
             UIActions.mouseHover(todoMain.btn_x);
@@ -27,14 +28,15 @@ public class ElectronFlows extends CommonOps {
 
     }
 
-    @Step("Click on color dropdown button")
+    /* My Electron flows */
+    @Step("Business Flow: Click on color dropdown button")
     public static void selectColorFromDropdown() {
         UIActions.click(todoMain.btn_colors);
         UIActions.click(todoMain.btn_color_green);
 
     }
 
-    @Step("Get Color Params")
+    @Step("Business Flow: Get Color Params")
     public static String getColorParams(String elem) {
         // Find the index of " : " and " ; "
         int colonIndex = elem.indexOf(":");

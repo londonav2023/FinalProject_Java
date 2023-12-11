@@ -31,6 +31,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.concurrent.TimeUnit;
 
+/* CommonOps Class: Variables and classes from Base class are implemented here in functions */
 //intended to have only annotations different from @Test
 public class CommonOps extends Base {
 
@@ -71,9 +72,16 @@ public class CommonOps extends Base {
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
         driver.get(getData("url"));
+
+        /* ADD INIT FUNCTIONS HERE */
+
         //ManagePages.initGrafana();
-//        ManagePages.initMyFitness();
+        //ManagePages.initMyFitness();
         ManagePages.initSauceDemo();
+
+        /* END OF INIT FUNCTIONS */
+
+
         action = new Actions(driver);
     }
 
@@ -125,7 +133,10 @@ public class CommonOps extends Base {
 
     public static void initAPI() {
         RestAssured.baseURI = getData("urlAPI");
-        httpRequest = RestAssured.given();
+
+        httpRequest = RestAssured.given(); //For connecting to server without username and password
+
+        /* connecting to server WITH username and password */
         //httpRequest = RestAssured.given().auth().preemptive().basic(getData("UserName"),getData("Password"));
     }
 
@@ -174,11 +185,13 @@ public class CommonOps extends Base {
 
         softAssert = new SoftAssert();
         screen = new Screen();
+        /* For connecting into DB */
         ManageDB.openConnection(getData("DBURL"),getData("DBUserName"),getData("DBPassword"));
     }
 
     @AfterClass
     public void closeSession() {
+        /* For disconnecting from DB */
         ManageDB.closeConnection();
         if(!platform.equalsIgnoreCase("api")) {
             if (!platform.equalsIgnoreCase("mobile")) {

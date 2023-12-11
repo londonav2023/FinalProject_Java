@@ -2,6 +2,7 @@ package utilities;
 
 import java.sql.DriverManager;
 
+/* /////////ManageDB Class: For functions of DB: To connect and disconnect to/from mysql server  /////////// */
 public class ManageDB extends CommonOps {
 
     public static void openConnection(String dbURL, String user, String pass) {

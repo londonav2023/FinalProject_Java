@@ -6,7 +6,8 @@ import utilities.CommonOps;
 
 public class DesktopFlows extends CommonOps {
 
-    @Step("Calculate Addition: 1 + 8")
+    /* My Desktop flows */
+    @Step("Business Flow: Calculate Addition: 1 + 8")
     public static void calculateAddition() {
         UIActions.click(calcMain.getBtn_clear());
         UIActions.click(calcMain.getBtn_one());
@@ -16,7 +17,7 @@ public class DesktopFlows extends CommonOps {
 
     }
 
-    @Step("Calculate Addition: 7 - 5")
+    @Step("Business Flow: Calculate Addition: 7 - 5")
     public static void calculateSubtraction() {
         UIActions.click(calcMain.getBtn_clear());
         UIActions.click(calcMain.getBtn_seven());
@@ -25,7 +26,7 @@ public class DesktopFlows extends CommonOps {
         UIActions.click(calcMain.getBtn_equals());
     }
 
-    @Step("Calculate Multiply By: 6 * 9")
+    @Step("Business Flow: Calculate Multiply By: 6 * 9")
     public static void calculateMultiplyBy() {
         UIActions.click(calcMain.getBtn_clear());
         UIActions.click(calcMain.getBtn_six());
@@ -34,7 +35,7 @@ public class DesktopFlows extends CommonOps {
         UIActions.click(calcMain.getBtn_equals());
     }
 
-    @Step("Calculate Divide By: 8 / 2")
+    @Step("Business Flow: Calculate Divide By: 8 / 2")
     public static void calculateDivideBy() {
         UIActions.click(calcMain.getBtn_clear());
         UIActions.click(calcMain.getBtn_eight());

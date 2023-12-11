@@ -9,6 +9,7 @@ import org.testng.ITestResult;
 
 import java.io.File;
 
+/* /////////Listeners Class: For functions of TestNG Listeners: Used to do actions when running a test case  /////////// */
 public class Listeners extends CommonOps implements ITestListener {
     public void onStart(ITestContext execution) {
         System.out.println("---------------------- Starting Execution ------------------");
@@ -63,6 +64,7 @@ public class Listeners extends CommonOps implements ITestListener {
         System.out.println("---------------------- Skipping test: " + test.getName() + "------------------");
     }
 
+    /* This funtion is used to save screenshot(s) of failed test into Allure test result: On failed test case(s) */
     @Attachment(value = "Page Screen-Shot", type = "image/png")
     public byte[] saveScreenshot() {
         if (!platform.equalsIgnoreCase("mobile")) {
