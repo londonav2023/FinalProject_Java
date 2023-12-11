@@ -9,6 +9,10 @@
 <!--                <methods>-->
 <!--                    <include name="test01_verifyHeader" />-->
 <!--                    <include name="test02_verifyNumberOfResults" />-->
+
+<!--                    <include name="test03_verifyCountProducts" />-->
+<!--                    <include name="test04_verifyAvailableProduct" />-->
+<!--                    <include name="test05_verifySumOfProducts" />-->
 <!--                </methods>-->
             </class>
         </classes>

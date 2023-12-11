@@ -4,8 +4,8 @@
     <test name="Mobile Tests">
         <parameter name="PlatformName" value="mobile" />
         <classes>
-            <class name="sanity.MetricConversionsMobile">
-            </class>
+            <class name="sanity.MetricConversionsMobile" />
+<!--            <class name="sanity.MortgageMobile" />-->
         </classes>
     </test>
 </suite>

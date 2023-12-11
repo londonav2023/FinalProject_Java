@@ -70,9 +70,9 @@ public class CommonOps extends Base {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
-        driver.get(getData("url3"));
+        driver.get(getData("url"));
         //ManagePages.initGrafana();
-        ManagePages.initMyFitness();
+//        ManagePages.initMyFitness();
         ManagePages.initSauceDemo();
         action = new Actions(driver);
     }
@@ -109,14 +109,14 @@ public class CommonOps extends Base {
     }
     public static void initMobile() {
         dc.setCapability(MobileCapabilityType.UDID, getData("UDID"));
-        dc.setCapability(AndroidMobileCapabilityType.APP_PACKAGE, getData("AppPackage2"));
-        dc.setCapability(AndroidMobileCapabilityType.APP_ACTIVITY, getData("AppActivity2"));
+        dc.setCapability(AndroidMobileCapabilityType.APP_PACKAGE, getData("AppPackage"));
+        dc.setCapability(AndroidMobileCapabilityType.APP_ACTIVITY, getData("AppActivity"));
         try {
             mobileDriver = new AndroidDriver(new URL(getData("AppiumServer")), dc);
         } catch (MalformedURLException e) {
             System.out.println("Can not connect to Appium server, see details: " + e);
         }
-        //ManagePages.initMortgage();
+//        ManagePages.initMortgage();
         ManagePages.initMetricConversions();
         mobileDriver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(mobileDriver, Long.parseLong(getData("Timeout")));
@@ -124,7 +124,7 @@ public class CommonOps extends Base {
     }
 
     public static void initAPI() {
-        RestAssured.baseURI = getData("urlAPI2");
+        RestAssured.baseURI = getData("urlAPI");
         httpRequest = RestAssured.given();
         //httpRequest = RestAssured.given().auth().preemptive().basic(getData("UserName"),getData("Password"));
     }
@@ -194,7 +194,7 @@ public class CommonOps extends Base {
     public void afterMethod() {
 
         if (platform.equalsIgnoreCase("web")) {
-            driver.get(getData("url3"));
+            driver.get(getData("url"));
         }
         else if (platform.equalsIgnoreCase("mobile")) {
             mobileDriver.resetApp();

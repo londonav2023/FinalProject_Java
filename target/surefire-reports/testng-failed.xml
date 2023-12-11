@@ -4,17 +4,17 @@
   <test thread-count="5" name="Web Tests(failed)" verbose="0">
     <parameter name="PlatformName" value="web"/>
     <classes>
-      <class name="sanity.MyFitnessPalWeb">
+      <class name="sanity.SauceDemoWebDB">
         <methods>
-          <include name="test03_verifyCalories"/>
+          <include name="test05_verifySumOfProducts"/>
           <include name="beforeMethod"/>
-          <include name="test01_verifyHeader"/>
-          <include name="test02_verifyNumberOfResults"/>
+          <include name="test03_verifyCountProducts"/>
           <include name="afterMethod"/>
+          <include name="test04_verifyAvailableProduct"/>
           <include name="closeSession"/>
           <include name="startSession"/>
         </methods>
-      </class> <!-- sanity.MyFitnessPalWeb -->
+      </class> <!-- sanity.SauceDemoWebDB -->
     </classes>
   </test> <!-- Web Tests(failed) -->
 </suite> <!-- Failed suite [Web Suite] -->
