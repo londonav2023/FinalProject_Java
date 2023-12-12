@@ -15,7 +15,7 @@ public class SauceDemoWebDB extends CommonOps {
     @Description("This Test login verifies the main header")
     public void test01_verifyHeader() {
         WebFlows.loginSauce("standard_user","secret_sauce" );
-        Verifications.verifyTextInElement(sauceDemoMain.txt_app_logo, "Swag Labs");
+        Verifications.verifyTextInElement(sauceDemoMain.getTxt_app_logo(), "Swag Labs");
     }
 
     // Test to verify the main header after login using database login details
@@ -23,7 +23,7 @@ public class SauceDemoWebDB extends CommonOps {
     @Description("This Test login verifies the main header (using DB login)")
     public void test02_verifyHeaderDB() {
         WebFlows.loginSauceDB("SELECT username, password FROM Users WHERE id = '3'" );
-        Verifications.verifyTextInElement(sauceDemoMain.txt_app_logo, "Swag Labs");
+        Verifications.verifyTextInElement(sauceDemoMain.getTxt_app_logo(), "Swag Labs");
     }
 
     @Test(description = "Test03 - Verify Count In Products Table")
@@ -43,7 +43,7 @@ public class SauceDemoWebDB extends CommonOps {
     @Test(description = "Test04 - Verify If Sum Of Products Is Equal In Products Table")
     @Description("This Test login verifies if sum of three products is equal in Products table (using DB, and the product names: pesek_zman, taami, mekupelet)")
     public void test05_verifySumOfProducts() {
-        String resultFromDB = WebFlows.loginDbReturnOneResult("SELECT SUM(price) FROM products WHERE product_name IN ('taami', 'pesek_zman','mekupelet')" );
-        Verifications.verifyEqualValues(resultFromDB, "20.6");
+        String resultFromDB = WebFlows.loginDbReturnOneResult("SELECT SUM(price) FROM products WHERE product_name IN ('teami', 'pesek_zman','mekupelet')" );
+        Verifications.verifyEqualValues(resultFromDB, "17.3");
     }
 }

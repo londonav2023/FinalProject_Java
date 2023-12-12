@@ -9,12 +9,35 @@
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
 <tr><th colspan="8">Web Suite</th></tr>
-<tr><td><a href="#t0">Mobile Tests</a></td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">57,955</td><td></td><td></td></tr>
+<tr><td><a href="#t0">Web Tests</a></td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num attn">4</td><td class="num">8,154</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Web Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Mobile Tests &#8212; passed</th></tr><tr class="passedeven"><td rowspan="3">sanity.MetricConversionsMobile</td><td><a href="#m0">test01_verifyTemperature</a></td><td rowspan="1">1702322869610</td><td rowspan="1">10564</td></tr><tr class="passedeven"><td><a href="#m1">test02_verifyLength</a></td><td rowspan="1">1702322885014</td><td rowspan="1">11350</td></tr><tr class="passedeven"><td><a href="#m2">test03_verifyWeight</a></td><td rowspan="1">1702322901040</td><td rowspan="1">9984</td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Web Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Web Tests &#8212; failed</th></tr><tr class="failedeven"><td rowspan="4">sanity.SauceDemoWebDB</td><td><a href="#m0">test02_verifyHeaderDB</a></td><td rowspan="1">1702324739879</td><td rowspan="1">17</td></tr><tr class="failedeven"><td><a href="#m1">test03_verifyCountProducts</a></td><td rowspan="1">1702324740320</td><td rowspan="1">6</td></tr><tr class="failedeven"><td><a href="#m2">test04_verifyAvailableProduct</a></td><td rowspan="1">1702324740763</td><td rowspan="1">3</td></tr><tr class="failedeven"><td><a href="#m3">test05_verifySumOfProducts</a></td><td rowspan="1">1702324741163</td><td rowspan="1">5</td></tr><tr><th colspan="4">Web Tests &#8212; passed</th></tr><tr class="passedeven"><td rowspan="1">sanity.SauceDemoWebDB</td><td><a href="#m4">test01_verifyHeader</a></td><td rowspan="1">1702324738444</td><td rowspan="1">1112</td></tr></tbody>
 </table>
-<h2>Mobile Tests</h2><h3 id="m0">sanity.MetricConversionsMobile#test01_verifyTemperature</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m1">sanity.MetricConversionsMobile#test02_verifyLength</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m2">sanity.MetricConversionsMobile#test03_verifyWeight</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h2>Web Tests</h2><h3 id="m0">sanity.SauceDemoWebDB#test02_verifyHeaderDB</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:64)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:70)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:248)
+	at java.base/java.util.Objects.checkIndex(Objects.java:372)
+	at java.base/java.util.ArrayList.get(ArrayList.java:459)
+	at workflows.WebFlows.loginSauceDB(WebFlows.java:52)
+	at sanity.SauceDemoWebDB.test02_verifyHeaderDB(SauceDemoWebDB.java:25)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">sanity.SauceDemoWebDB#test03_verifyCountProducts</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.AssertionError: expected [8] but found []
+	at extensions.Verifications.verifyEqualValues(Verifications.java:16)
+	at sanity.SauceDemoWebDB.test03_verifyCountProducts(SauceDemoWebDB.java:33)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+... Removed 37 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">sanity.SauceDemoWebDB#test04_verifyAvailableProduct</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.AssertionError: expected [pesek_zman] but found []
+	at extensions.Verifications.verifyEqualValues(Verifications.java:16)
+	at sanity.SauceDemoWebDB.test04_verifyAvailableProduct(SauceDemoWebDB.java:40)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+... Removed 37 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">sanity.SauceDemoWebDB#test05_verifySumOfProducts</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.AssertionError: expected [20.6] but found []
+	at extensions.Verifications.verifyEqualValues(Verifications.java:16)
+	at sanity.SauceDemoWebDB.test05_verifySumOfProducts(SauceDemoWebDB.java:47)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+... Removed 37 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">sanity.SauceDemoWebDB#test01_verifyHeader</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>

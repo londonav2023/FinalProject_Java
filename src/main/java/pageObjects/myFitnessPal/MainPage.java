@@ -9,21 +9,45 @@ import java.util.List;
 public class MainPage {
 
     @FindBy(how = How.XPATH, using = "//iframe[@title='SP Consent Message']")
-    public WebElement popupIframe;
+    private WebElement popupIframe;
 
     @FindBy(how = How.XPATH, using = "//button[@title='ACCEPT']")
-    public WebElement accept_button;
+    private WebElement accept_button;
 
     @FindBy(how = How.XPATH, using = "//h1")
-    public WebElement header;
+    private WebElement header;
 
     @FindBy(how = How.NAME, using = "searchInput")
-    public WebElement search_field;
+    private WebElement search_field;
 
     @FindBy(how = How.XPATH, using = "//*[contains(@class, 'MuiTypography-root MuiTypography-Body/Regular/LG css-12dz3fe')]")
-    public List<WebElement> results_rows;
+    private List<WebElement> results_rows;
 
     @FindBy(how = How.XPATH, using = "//span[contains(text(),'Swimming laps, freestyle, light/moderate effort')]")
-    public WebElement link_to_click;
+    private WebElement link_to_click;
+
+    public WebElement getPopupIframe() {
+        return popupIframe;
+    }
+
+    public WebElement getAccept_button() {
+        return accept_button;
+    }
+
+    public WebElement getHeader0() {
+        return header;
+    }
+
+    public WebElement getSearch_field() {
+        return search_field;
+    }
+
+    public List<WebElement> getResults_rows() {
+        return results_rows;
+    }
+
+    public WebElement getLink_to_click() {
+        return link_to_click;
+    }
 
 }

@@ -7,11 +7,24 @@ import org.openqa.selenium.support.How;
 public class LoginPage {
 
     @FindBy(how = How.ID, using = "user-name")
-    public WebElement txt_username;
+    private WebElement txt_username;
 
     @FindBy(how = How.ID, using = "password")
-    public WebElement txt_password;
+    private WebElement txt_password;
 
     @FindBy(how = How.ID, using = "login-button")
-    public WebElement btn_login;
+    private WebElement btn_login;
+
+    public WebElement getTxt_username() {
+        return txt_username;
+    }
+
+    public WebElement getTxt_password() {
+        return txt_password;
+    }
+
+    public WebElement getBtn_login() {
+        return btn_login;
+    }
+
 }

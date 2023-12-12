@@ -31,7 +31,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.concurrent.TimeUnit;
 
-/* CommonOps Class: Variables and classes from Base class are implemented here in functions */
+/* Common Operations Class: Variables and classes from Base class are implemented here in functions */
 //intended to have only annotations different from @Test
 public class CommonOps extends Base {
 
@@ -73,44 +73,50 @@ public class CommonOps extends Base {
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
         driver.get(getData("url"));
 
-        /* ADD INIT FUNCTIONS HERE */
+        /* ADD INIT FUNCTIONS FOR WEB HERE */
 
-        //ManagePages.initGrafana();
-        //ManagePages.initMyFitness();
+        ManagePages.initGrafana();
+        ManagePages.initMyFitness();
         ManagePages.initSauceDemo();
 
-        /* END OF INIT FUNCTIONS */
+        /* END OF INIT FUNCTIONS FOR WEB */
 
 
         action = new Actions(driver);
     }
 
     public static WebDriver initChromeDriver(){
+        // Use WebDriverManager by Boni Garcia
         WebDriverManager.chromedriver().setup();
+        // Use local webdriver
         //System.setProperty("webdriver.chrome.driver", "C:\\Automation\\Projects\\FinalProject\\Drivers\\chromedriver.exe");
         WebDriver driver = new ChromeDriver();
         return driver;
     }
 
     public static WebDriver initFirefoxDriver(){
+        // Use WebDriverManager by Boni Garcia
         WebDriverManager.firefoxdriver().setup();
         WebDriver driver = new FirefoxDriver();
         return driver;
     }
 
     public static WebDriver initIEDriver(){
+        // Use WebDriverManager by Boni Garcia
         WebDriverManager.iedriver().setup();
         WebDriver driver = new InternetExplorerDriver();
         return driver;
     }
 
     public static WebDriver initOperaDriver(){
+        // Use WebDriverManager by Boni Garcia
         WebDriverManager.operadriver().setup();
         WebDriver driver = new OperaDriver();
         return driver;
     }
 
     public static WebDriver initEdgeDriver(){
+        // Use WebDriverManager by Boni Garcia
         WebDriverManager.edgedriver().setup();
         WebDriver driver = new EdgeDriver();
         return driver;
@@ -124,8 +130,15 @@ public class CommonOps extends Base {
         } catch (MalformedURLException e) {
             System.out.println("Can not connect to Appium server, see details: " + e);
         }
-//        ManagePages.initMortgage();
+
+        /* ADD INIT FUNCTIONS FOR MOBILE HERE */
+
+        ManagePages.initMortgage();
         ManagePages.initMetricConversions();
+
+        /* END OF INIT FUNCTIONS FOR MOBILE */
+
+
         mobileDriver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(mobileDriver, Long.parseLong(getData("Timeout")));
         action = new Actions(mobileDriver);
@@ -147,7 +160,14 @@ public class CommonOps extends Base {
         dc.setCapability("chromeOptions", opt);
         dc.setBrowserName("chrome");
         driver = new ChromeDriver(dc);
+
+        /* ADD INIT FUNCTIONS FOR ELECTRON HERE */
+
         ManagePages.initToDo();
+
+        /* END OF INIT FUNCTIONS FOR ELECTRON */
+
+
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
         action = new Actions(driver);
@@ -162,7 +182,13 @@ public class CommonOps extends Base {
         }
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
+
+        /* ADD INIT FUNCTIONS FOR DESKTOP HERE */
+
         ManagePages.initCalculator();
+
+        /* END OF INIT FUNCTIONS FOR DESKTOP */
+
     }
 
 

@@ -1,4 +1,20 @@
 -------------------------------------------------------------------------------
 Test set: TestSuite
 -------------------------------------------------------------------------------
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 61.166 s - in TestSuite
+Tests run: 5, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 10.4 s <<< FAILURE! - in TestSuite
+test02_verifyHeaderDB(sanity.SauceDemoWebDB)  Time elapsed: 0.371 s  <<< FAILURE!
+java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at sanity.SauceDemoWebDB.test02_verifyHeaderDB(SauceDemoWebDB.java:25)
+
+test03_verifyCountProducts(sanity.SauceDemoWebDB)  Time elapsed: 0.372 s  <<< FAILURE!
+java.lang.AssertionError: expected [8] but found []
+	at sanity.SauceDemoWebDB.test03_verifyCountProducts(SauceDemoWebDB.java:33)
+
+test04_verifyAvailableProduct(sanity.SauceDemoWebDB)  Time elapsed: 0.339 s  <<< FAILURE!
+java.lang.AssertionError: expected [pesek_zman] but found []
+	at sanity.SauceDemoWebDB.test04_verifyAvailableProduct(SauceDemoWebDB.java:40)
+
+test05_verifySumOfProducts(sanity.SauceDemoWebDB)  Time elapsed: 0.309 s  <<< FAILURE!
+java.lang.AssertionError: expected [20.6] but found []
+	at sanity.SauceDemoWebDB.test05_verifySumOfProducts(SauceDemoWebDB.java:47)
+

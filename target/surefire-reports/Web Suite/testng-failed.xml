@@ -10,6 +10,7 @@
           <include name="beforeMethod"/>
           <include name="test03_verifyCountProducts"/>
           <include name="afterMethod"/>
+          <include name="test02_verifyHeaderDB"/>
           <include name="test04_verifyAvailableProduct"/>
           <include name="closeSession"/>
           <include name="startSession"/>

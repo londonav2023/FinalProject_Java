@@ -9,26 +9,58 @@ import java.util.List;
 public class MainPage {
 
     @FindBy(how = How.CSS, using = "input[placeholder='Create a task']")
-    public WebElement txt_create;
+    private WebElement txt_create;
 
     @FindBy(how = How.CLASS_NAME, using = "view_2Ow90")
-    public List<WebElement> list_tasks;
+    private List<WebElement> list_tasks;
 
     @FindBy(how = How.CLASS_NAME, using = "destroy_19w1q")
-    public WebElement btn_x;
+    private WebElement btn_x;
 
     @FindBy(how = How.CLASS_NAME, using = "topWrapper_2caNE")
-    public WebElement btn_colors;
+    private WebElement btn_colors;
 
     @FindBy(how = How.CLASS_NAME, using = "tag_21fhY")
-    public WebElement colors_list;
+    private WebElement colors_list;
 
     @FindBy(how = How.XPATH, using = "//span[@style= 'background: rgb(114, 204, 87);']")
-    public WebElement btn_color_green;
+    private WebElement btn_color_green;
 
     @FindBy(how = How.CLASS_NAME, using = "tag_3u4he")
-    public WebElement color_in_todo;
+    private WebElement color_in_todo;
 
     @FindBy(how = How.CLASS_NAME, using = "dateFormatted_3GjaR")
-    public WebElement txt_date;
+    private WebElement txt_date;
+
+    public WebElement getTxt_create(){
+        return txt_create;
+    }
+
+    public List<WebElement> getList_tasks(){
+        return list_tasks;
+    }
+
+    public WebElement getBtn_x(){
+        return btn_x;
+    }
+
+    public WebElement getBtn_colors(){
+        return btn_colors;
+    }
+
+    public WebElement getColors_list(){
+        return colors_list;
+    }
+
+    public WebElement getBtn_color_green(){
+        return btn_color_green;
+    }
+
+    public WebElement getColor_in_todo(){
+        return color_in_todo;
+    }
+
+    public WebElement getTxt_date(){
+        return txt_date;
+    }
 }

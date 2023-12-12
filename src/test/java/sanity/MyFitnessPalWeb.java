@@ -16,7 +16,7 @@ public class MyFitnessPalWeb extends CommonOps {
     @Description("This Test verifies the main header")
     public void test01_verifyHeader() {
         WebFlows.closePopup(); // Close any popups if present
-        Verifications.verifyTextInElement(myFitnessPalMain.header, "Calories Burned From Exercise");
+        Verifications.verifyTextInElement(myFitnessPalMain.getHeader0(), "Calories Burned From Exercise");
     }
 
     // Test to verify the number of results for a given search value
@@ -24,7 +24,7 @@ public class MyFitnessPalWeb extends CommonOps {
     @Description("This Test verifies the number of results for given search value")
     public void test02_verifyNumberOfResults() {
         WebFlows.searchForValue("swimming"); // Perform a search for "swimming"
-        Verifications.numberOfElements(myFitnessPalMain.results_rows, 10); // Verify 10 results are displayed
+        Verifications.numberOfElements(myFitnessPalMain.getResults_rows(), 10); // Verify 10 results are displayed
     }
 
     // Test to verify the calculated 'Calories burned' based on weight and duration of exercise
@@ -34,6 +34,6 @@ public class MyFitnessPalWeb extends CommonOps {
         WebFlows.searchForValue("swimming"); // Perform a search for "swimming"
         WebFlows.clickOnLink(); // Click on a link related to the search
         WebFlows.setupPopup("75", "34"); // Set up weight and duration in a popup
-        Verifications.verifyTextInElement(myFitnessPalHowCaloriesPopup.calories_burned_result, "298"); // Verify calculated calories are 298
+        Verifications.verifyTextInElement(myFitnessPalHowCaloriesPopup.getCalories_burned_result(), "298"); // Verify calculated calories are 298
     }
 }

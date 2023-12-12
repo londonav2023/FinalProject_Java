@@ -4,6 +4,7 @@ import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidElement;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
 public class ConversionPage {
@@ -13,11 +14,23 @@ public class ConversionPage {
         PageFactory.initElements(new AppiumFieldDecorator(mobileDriver), this);
     }
     @AndroidFindBy(id = "arg1")
-    public AndroidElement txt_input;
+    private AndroidElement txt_input;
 
     @AndroidFindBy(id = "button_convert")
-    public AndroidElement btn_convert;
+    private AndroidElement btn_convert;
 
     @AndroidFindBy(xpath = "//*[@id='question_and_answer_text']")
-    public AndroidElement txt_answer;
+    private AndroidElement txt_answer;
+
+    public AndroidElement getTxt_input() {
+        return txt_input;
+    }
+
+    public AndroidElement getBtn_convert() {
+        return btn_convert;
+    }
+
+    public AndroidElement getTxt_answer() {
+        return txt_answer;
+    }
 }

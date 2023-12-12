@@ -26,7 +26,7 @@
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
-      <span class="top-banner-font-1">1 suite</span>
+      <span class="top-banner-font-1">1 suite, 4 failed tests</span>
     </div> <!-- top-banner-root -->
     <div class="navigator-root">
       <div class="navigator-suite-header">
@@ -40,7 +40,7 @@
         <div class="rounded-window">
           <div class="suite-header light-rounded-window-top">
             <a href="#" panel-name="suite-Web_Suite" class="navigator-link">
-              <span class="suite-name border-passed">Web Suite</span>
+              <span class="suite-name border-failed">Web Suite</span>
             </a> <!-- navigator-link -->
           </div> <!-- suite-header light-rounded-window-top -->
           <div class="navigator-suite-content">
@@ -51,7 +51,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Web_Suite" class="navigator-link ">
-                    <span>C:\Automation\Projects\FinalProject\TestNGMobile.xml</span>
+                    <span>C:\Automation\Projects\FinalProject\TestNGWeb.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -93,7 +93,36 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">3 methods,   3 passed</span>
+                    <span class="method-stats">5 methods, 4 failed,   1 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title failed">Failed methods</span>
+                    <span class="show-or-hide-methods failed">
+                      <a href="#" panel-name="suite-Web_Suite" class="hide-methods failed suite-Web_Suite"> (hide)</a> <!-- hide-methods failed suite-Web_Suite -->
+                      <a href="#" panel-name="suite-Web_Suite" class="show-methods failed suite-Web_Suite"> (show)</a> <!-- show-methods failed suite-Web_Suite -->
+                    </span>
+                    <div class="method-list-content failed suite-Web_Suite">
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Web_Suite" title="sanity.SauceDemoWebDB" class="method navigator-link" hash-for-method="test02_verifyHeaderDB">test02_verifyHeaderDB</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Web_Suite" title="sanity.SauceDemoWebDB" class="method navigator-link" hash-for-method="test03_verifyCountProducts">test03_verifyCountProducts</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Web_Suite" title="sanity.SauceDemoWebDB" class="method navigator-link" hash-for-method="test04_verifyAvailableProduct">test04_verifyAvailableProduct</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Web_Suite" title="sanity.SauceDemoWebDB" class="method navigator-link" hash-for-method="test05_verifySumOfProducts">test05_verifySumOfProducts</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content failed suite-Web_Suite -->
                   </li>
                   <li>
                     <span class="method-list-title passed">Passed methods</span>
@@ -104,17 +133,7 @@
                     <div class="method-list-content passed suite-Web_Suite">
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MetricConversionsMobile" class="method navigator-link" hash-for-method="test01_verifyTemperature">test01_verifyTemperature</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MetricConversionsMobile" class="method navigator-link" hash-for-method="test02_verifyLength">test02_verifyLength</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Web_Suite" title="sanity.MetricConversionsMobile" class="method navigator-link" hash-for-method="test03_verifyWeight">test03_verifyWeight</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Web_Suite" title="sanity.SauceDemoWebDB" class="method navigator-link" hash-for-method="test01_verifyHeader">test01_verifyHeader</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content passed suite-Web_Suite -->
@@ -129,37 +148,92 @@
     <div class="wrapper">
       <div class="main-panel-root">
         <div panel-name="suite-Web_Suite" class="panel Web_Suite">
-          <div class="suite-Web_Suite-class-passed">
+          <div class="suite-Web_Suite-class-failed">
             <div class="main-panel-header rounded-window-top">
-              <img src="passed.png"/>
-              <span class="class-name">sanity.MetricConversionsMobile</span>
+              <img src="failed.png"/>
+              <span class="class-name">sanity.SauceDemoWebDB</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="test01_verifyTemperature">
-                  </a> <!-- test01_verifyTemperature -->
-                  <span class="method-name">test01_verifyTemperature</span>
+                  <a name="test02_verifyHeaderDB">
+                  </a> <!-- test02_verifyHeaderDB -->
+                  <span class="method-name">test02_verifyHeaderDB</span>
+                  <div class="stack-trace">java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:64)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:70)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:248)
+	at java.base/java.util.Objects.checkIndex(Objects.java:372)
+	at java.base/java.util.ArrayList.get(ArrayList.java:459)
+	at workflows.WebFlows.loginSauceDB(WebFlows.java:52)
+	at sanity.SauceDemoWebDB.test02_verifyHeaderDB(SauceDemoWebDB.java:25)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+... Removed 31 stack frames
+</div> <!-- stack-trace -->
                   <em>
-(Test01 - Test temperature conversion results)                  </em>
+(Test02 - Verify Header (DB login))                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="test02_verifyLength">
-                  </a> <!-- test02_verifyLength -->
-                  <span class="method-name">test02_verifyLength</span>
+                  <a name="test03_verifyCountProducts">
+                  </a> <!-- test03_verifyCountProducts -->
+                  <span class="method-name">test03_verifyCountProducts</span>
+                  <div class="stack-trace">java.lang.AssertionError: expected [8] but found []
+	at extensions.Verifications.verifyEqualValues(Verifications.java:16)
+	at sanity.SauceDemoWebDB.test03_verifyCountProducts(SauceDemoWebDB.java:33)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+... Removed 37 stack frames
+</div> <!-- stack-trace -->
                   <em>
-(Test02 - Test length conversion results)                  </em>
+(Test03 - Verify Count In Products Table)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="test03_verifyWeight">
-                  </a> <!-- test03_verifyWeight -->
-                  <span class="method-name">test03_verifyWeight</span>
+                  <a name="test04_verifyAvailableProduct">
+                  </a> <!-- test04_verifyAvailableProduct -->
+                  <span class="method-name">test04_verifyAvailableProduct</span>
+                  <div class="stack-trace">java.lang.AssertionError: expected [pesek_zman] but found []
+	at extensions.Verifications.verifyEqualValues(Verifications.java:16)
+	at sanity.SauceDemoWebDB.test04_verifyAvailableProduct(SauceDemoWebDB.java:40)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+... Removed 37 stack frames
+</div> <!-- stack-trace -->
                   <em>
-(Test03 - Test weight conversion results)                  </em>
+(Test04 - Verify If Product Is In Products Table)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="test05_verifySumOfProducts">
+                  </a> <!-- test05_verifySumOfProducts -->
+                  <span class="method-name">test05_verifySumOfProducts</span>
+                  <div class="stack-trace">java.lang.AssertionError: expected [20.6] but found []
+	at extensions.Verifications.verifyEqualValues(Verifications.java:16)
+	at sanity.SauceDemoWebDB.test05_verifySumOfProducts(SauceDemoWebDB.java:47)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+... Removed 37 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(Test04 - Verify If Sum Of Products Is Equal In Products Table)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Web_Suite-class-failed -->
+          <div class="suite-Web_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">sanity.SauceDemoWebDB</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="test01_verifyHeader">
+                  </a> <!-- test01_verifyHeader -->
+                  <span class="method-name">test01_verifyHeader</span>
+                  <em>
+(Test01 - Verify Header)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
@@ -167,19 +241,19 @@
         </div> <!-- panel Web_Suite -->
         <div panel-name="test-xml-Web_Suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Automation\Projects\FinalProject\TestNGMobile.xml</span>
+            <span class="header-content">C:\Automation\Projects\FinalProject\TestNGWeb.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
 &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;!DOCTYPE suite SYSTEM &quot;https://testng.org/testng-1.0.dtd&quot;&gt;
 &lt;suite name=&quot;Web Suite&quot; guice-stage=&quot;DEVELOPMENT&quot; verbose=&quot;0&quot;&gt;
-  &lt;test thread-count=&quot;5&quot; name=&quot;Mobile Tests&quot; verbose=&quot;0&quot;&gt;
-    &lt;parameter name=&quot;PlatformName&quot; value=&quot;mobile&quot;/&gt;
+  &lt;test thread-count=&quot;5&quot; name=&quot;Web Tests&quot; verbose=&quot;0&quot;&gt;
+    &lt;parameter name=&quot;PlatformName&quot; value=&quot;web&quot;/&gt;
     &lt;classes&gt;
-      &lt;class name=&quot;sanity.MetricConversionsMobile&quot;/&gt;
+      &lt;class name=&quot;sanity.SauceDemoWebDB&quot;/&gt;
     &lt;/classes&gt;
-  &lt;/test&gt; &lt;!-- Mobile Tests --&gt;
+  &lt;/test&gt; &lt;!-- Web Tests --&gt;
 &lt;/suite&gt; &lt;!-- Web Suite --&gt;
             </pre>
           </div> <!-- main-panel-content rounded-window-bottom -->
@@ -191,7 +265,7 @@
           <div class="main-panel-content rounded-window-bottom">
             <ul>
               <li>
-                <span class="test-name">Mobile Tests (1 class)</span>
+                <span class="test-name">Web Tests (1 class)</span>
               </li>
             </ul>
           </div> <!-- main-panel-content rounded-window-bottom -->
@@ -217,24 +291,32 @@ data.addColumn('number', 'Number');
 data.addColumn('string', 'Method');
 data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
-data.addRows(3);
+data.addRows(5);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'test02_verifyLength')
-data.setCell(0, 2, 'sanity.MetricConversionsMobile')
-data.setCell(0, 3, 11350);
+data.setCell(0, 1, 'test01_verifyHeader')
+data.setCell(0, 2, 'sanity.SauceDemoWebDB')
+data.setCell(0, 3, 1112);
 data.setCell(1, 0, 1)
-data.setCell(1, 1, 'test01_verifyTemperature')
-data.setCell(1, 2, 'sanity.MetricConversionsMobile')
-data.setCell(1, 3, 10564);
+data.setCell(1, 1, 'test02_verifyHeaderDB')
+data.setCell(1, 2, 'sanity.SauceDemoWebDB')
+data.setCell(1, 3, 17);
 data.setCell(2, 0, 2)
-data.setCell(2, 1, 'test03_verifyWeight')
-data.setCell(2, 2, 'sanity.MetricConversionsMobile')
-data.setCell(2, 3, 9984);
+data.setCell(2, 1, 'test03_verifyCountProducts')
+data.setCell(2, 2, 'sanity.SauceDemoWebDB')
+data.setCell(2, 3, 6);
+data.setCell(3, 0, 3)
+data.setCell(3, 1, 'test05_verifySumOfProducts')
+data.setCell(3, 2, 'sanity.SauceDemoWebDB')
+data.setCell(3, 3, 5);
+data.setCell(4, 0, 4)
+data.setCell(4, 1, 'test04_verifyAvailableProduct')
+data.setCell(4, 2, 'sanity.SauceDemoWebDB')
+data.setCell(4, 3, 3);
 window.suiteTableData['Web_Suite']= { tableData: data, tableDiv: 'times-div-Web_Suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 31 seconds</span>
+              <span class="suite-total-time">Total running time: 1 seconds</span>
               <div id="times-div-Web_Suite">
               </div> <!-- times-div-Web_Suite -->
             </div> <!-- times-div -->
@@ -260,50 +342,82 @@ return data;
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="chronological-class">
-              <div class="chronological-class-name">sanity.MetricConversionsMobile</div> <!-- chronological-class-name -->
+              <div class="chronological-class-name">sanity.SauceDemoWebDB</div> <!-- chronological-class-name -->
               <div class="configuration-class before">
-                <span class="method-name">startSession(mobile)</span>
+                <span class="method-name">startSession(web)</span>
                 <span class="method-start">0 ms</span>
               </div> <!-- configuration-class before -->
               <div class="configuration-method before">
-                <span class="method-name">beforeMethod(public void sanity.MetricConversionsMobile.test01_verifyTemperature())</span>
-                <span class="method-start">8198 ms</span>
+                <span class="method-name">beforeMethod(public void sanity.SauceDemoWebDB.test01_verifyHeader())</span>
+                <span class="method-start">4512 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">test01_verifyTemperature</span>
-                <span class="method-start">8663 ms</span>
+                <span class="method-name">test01_verifyHeader</span>
+                <span class="method-start">4763 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">afterMethod</span>
-                <span class="method-start">19536 ms</span>
+                <span class="method-start">6067 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">beforeMethod(public void sanity.MetricConversionsMobile.test02_verifyLength())</span>
-                <span class="method-start">24045 ms</span>
+                <span class="method-name">beforeMethod(public void sanity.SauceDemoWebDB.test02_verifyHeaderDB())</span>
+                <span class="method-start">6177 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">test02_verifyLength</span>
-                <span class="method-start">24067 ms</span>
+                <img src="failed.png">
+                </img>
+                <span class="method-name">test02_verifyHeaderDB</span>
+                <span class="method-start">6198 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">afterMethod</span>
-                <span class="method-start">35697 ms</span>
+                <span class="method-start">6576 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">beforeMethod(public void sanity.MetricConversionsMobile.test03_verifyWeight())</span>
-                <span class="method-start">40075 ms</span>
+                <span class="method-name">beforeMethod(public void sanity.SauceDemoWebDB.test03_verifyCountProducts())</span>
+                <span class="method-start">6621 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">test03_verifyWeight</span>
-                <span class="method-start">40093 ms</span>
+                <img src="failed.png">
+                </img>
+                <span class="method-name">test03_verifyCountProducts</span>
+                <span class="method-start">6639 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">afterMethod</span>
-                <span class="method-start">50292 ms</span>
+                <span class="method-start">7017 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">beforeMethod(public void sanity.SauceDemoWebDB.test04_verifyAvailableProduct())</span>
+                <span class="method-start">7065 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">test04_verifyAvailableProduct</span>
+                <span class="method-start">7082 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">afterMethod</span>
+                <span class="method-start">7424 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">beforeMethod(public void sanity.SauceDemoWebDB.test05_verifySumOfProducts())</span>
+                <span class="method-start">7467 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">test05_verifySumOfProducts</span>
+                <span class="method-start">7482 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">afterMethod</span>
+                <span class="method-start">7795 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-class after">
                 <span class="method-name">closeSession</span>
-                <span class="method-start">54793 ms</span>
+                <span class="method-start">7834 ms</span>
               </div> <!-- configuration-class after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->

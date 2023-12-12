@@ -9,13 +9,13 @@ public class ElectronFlows extends CommonOps {
     /* Example Electron flows */
     @Step("Business Flow: Add New Task to the List")
     public static void addNewTask(String taskName) {
-        UIActions.updateText(todoMain.txt_create,taskName);
-        UIActions.insertKey(todoMain.txt_create, Keys.RETURN);
+        UIActions.updateText(todoMain.getTxt_create(),taskName);
+        UIActions.insertKey(todoMain.getTxt_create(), Keys.RETURN);
     }
 
     @Step("Business Flow:  Count and Return Number of Tasks in List")
     public static int getNumberOfTasks() {
-        return todoMain.list_tasks.size();
+        return todoMain.getList_tasks().size();
     }
 
 
@@ -23,7 +23,7 @@ public class ElectronFlows extends CommonOps {
     @Step("Business Flow: Empty Lists From Tasks")
     public static void emptyList() {
         for (int i = 0 ; i < getNumberOfTasks(); i++) {
-            UIActions.mouseHover(todoMain.btn_x);
+            UIActions.mouseHover(todoMain.getBtn_x());
         }
 
     }
@@ -31,8 +31,8 @@ public class ElectronFlows extends CommonOps {
     /* My Electron flows */
     @Step("Business Flow: Click on color dropdown button")
     public static void selectColorFromDropdown() {
-        UIActions.click(todoMain.btn_colors);
-        UIActions.click(todoMain.btn_color_green);
+        UIActions.click(todoMain.getBtn_colors());
+        UIActions.click(todoMain.getBtn_color_green());
 
     }
 

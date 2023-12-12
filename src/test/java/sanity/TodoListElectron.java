@@ -36,13 +36,13 @@ public class TodoListElectron extends CommonOps {
     public void test03_addAndVerifyNewTaskColor() {
         ElectronFlows.selectColorFromDropdown();
         ElectronFlows.addNewTask("Do homeworks");
-        Verifications.verifyEqualValues(ElectronFlows.getColorParams(todoMain.color_in_todo.getAttribute("style").toString()), "rgb(114, 204, 87)");
+        Verifications.verifyEqualValues(ElectronFlows.getColorParams(todoMain.getColor_in_todo().getAttribute("style").toString()), "rgb(114, 204, 87)");
     }
 
     // Test to verify if the date shown is today's date on opening
     @Test(description = "Test04 - Verify Today's Date On Opening")
     @Description("This Test verifies date is today on opening")
     public void test04_verifyDateIsToday() {
-        Verifications.verifyEqualValues(todoMain.txt_date.getText(), LocalDate.now().toString());
+        Verifications.verifyEqualValues(todoMain.getTxt_date().getText(), LocalDate.now().toString());
     }
 }

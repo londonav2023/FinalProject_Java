@@ -16,13 +16,13 @@ public class MobileFlows extends CommonOps {
 
     @Step("Business Flow: Fill in From")
     public static void FillFromField(String textToEnter) {
-        MobileActions.updateText(metricConversionsConversion.txt_input, textToEnter);
+        MobileActions.updateText(metricConversionsConversion.getTxt_input(), textToEnter);
     }
 
     @Step("Business Flow: Tap on Convert button")
     public static void TapOnConvert() {
-        MobileActions.tap(metricConversionsConversion.txt_input);
-        MobileActions.tap(metricConversionsConversion.btn_convert);
+        MobileActions.tap(metricConversionsConversion.getTxt_input() );
+        MobileActions.tap(metricConversionsConversion.getBtn_convert() );
     }
 
     /* Example mobile flows */

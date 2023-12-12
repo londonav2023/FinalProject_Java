@@ -13,45 +13,45 @@ public class WebFlows extends CommonOps {
     /* My Web and DB Flows */
     @Step("Business Flow: Close Popup")
     public static void closePopup(){
-        UIActions.switchToIFrame(myFitnessPalMain.popupIframe);
-        UIActions.click(myFitnessPalMain.accept_button);
+        UIActions.switchToIFrame(myFitnessPalMain.getPopupIframe());
+        UIActions.click(myFitnessPalMain.getAccept_button());
         UIActions.switchToMainContent();
     }
 
     @Step("Business Flow: Enter Search Value and Press Enter")
     public static void searchForValue(String searchValue){
-        UIActions.click(myFitnessPalMain.search_field);
-        UIActions.updateText(myFitnessPalMain.search_field, searchValue);
-        UIActions.insertKey(myFitnessPalMain.search_field, Keys.ENTER);
+        UIActions.click(myFitnessPalMain.getSearch_field());
+        UIActions.updateText(myFitnessPalMain.getSearch_field(), searchValue);
+        UIActions.insertKey(myFitnessPalMain.getSearch_field(), Keys.ENTER);
     }
 
     @Step("Business Flow: Click on Desired Link")
     public static void clickOnLink() {
-        UIActions.click(myFitnessPalMain.link_to_click);
+        UIActions.click(myFitnessPalMain.getLink_to_click());
     }
 
     @Step("Business Flow: Set Up Popup 'How Many Calories Did I Burn?'")
     public static void setupPopup(String weight, String howLong) {
-        UIActions.click(myFitnessPalHowCaloriesPopup.weight_units_dropdown);
-        UIActions.click(myFitnessPalHowCaloriesPopup.kilograms_option);
-        UIActions.clearInputField(myFitnessPalHowCaloriesPopup.your_weight_field);
-        UIActions.updateText(myFitnessPalHowCaloriesPopup.your_weight_field, weight);
-        UIActions.updateText(myFitnessPalHowCaloriesPopup.how_long_field, howLong);
+        UIActions.click(myFitnessPalHowCaloriesPopup.getWeight_units_dropdown());
+        UIActions.click(myFitnessPalHowCaloriesPopup.getKilograms_option());
+        UIActions.clearInputField(myFitnessPalHowCaloriesPopup.getYour_weight_field());
+        UIActions.updateText(myFitnessPalHowCaloriesPopup.getYour_weight_field(), weight);
+        UIActions.updateText(myFitnessPalHowCaloriesPopup.getHow_long_field(), howLong);
     }
 
     @Step("Business Flow: Login to Swag Labs")
     public static void loginSauce(String user, String pass) {
-        UIActions.updateText(sauceDemoLogin.txt_username, user);
-        UIActions.updateText(sauceDemoLogin.txt_password, pass);
-        UIActions.click(sauceDemoLogin.btn_login);
+        UIActions.updateText(sauceDemoLogin.getTxt_username(), user);
+        UIActions.updateText(sauceDemoLogin.getTxt_password(), pass);
+        UIActions.click(sauceDemoLogin.getBtn_login());
     }
 
     @Step("Business Flow: Login to Swag Labs with DB Credentials")
     public static void loginSauceDB(String query) {
         List<String> cred = DBActions.getCredentials(query);
-        UIActions.updateText(sauceDemoLogin.txt_username, cred.get(0));
-        UIActions.updateText(sauceDemoLogin.txt_password, cred.get(1));
-        UIActions.click(sauceDemoLogin.btn_login);
+        UIActions.updateText(sauceDemoLogin.getTxt_username(), cred.get(0));
+        UIActions.updateText(sauceDemoLogin.getTxt_password(), cred.get(1));
+        UIActions.click(sauceDemoLogin.getBtn_login());
     }
 
     @Step("Business Flow: Get Single Result From DB")
