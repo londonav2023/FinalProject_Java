@@ -2,7 +2,6 @@
 <Environment>
     <!-- Timeout -->
     <Timeout>5</Timeout>
-<!--    <PlatformName>web</PlatformName>-->
 
     <!-- Authorization -->
     <UserName>admin</UserName>
@@ -10,9 +9,15 @@
 
     <!-- Web -->
     <BrowserName>chrome</BrowserName>
+    <!-- For running web tests on Grafana (in comment) -->
 <!--    <url>http://localhost:3001/</url>-->
+
+    <!-- For running web tests on myfitnesspal-->
     <url>https://www.myfitnesspal.com/exercise/lookup/</url>
+
+    <!-- For running web tests on SauceDemo using DB (in comment) -->
     <!-- <url>https://www.saucedemo.com/</url> -->
+
     <ImageRepo>C:\\Automation\\Projects\\FinalProject\\ImageRepository\\</ImageRepo>
 
     <!-- Data Driven Testing -->
@@ -20,15 +25,20 @@
 
     <!-- Mobile -->
     <UDID>HA1ALZZ9</UDID>
+    <!-- The AppPackage and AppActivity in comments are for Mortgage App -->
 <!--    <AppPackage>com.shivgadhia.android.ukMortgageCalc</AppPackage>-->
 <!--    <AppActivity>.MainActivity</AppActivity>-->
+
+    <!-- The AppPackage and AppActivity below are for Metric Conversions mobile app -->
     <AppPackage>com.wighthat.MetricConversion</AppPackage>
     <AppActivity>.SplashActivity</AppActivity>
 
+    <!-- For running mobile tests (requires opening program AppiumStudio in background -->
     <AppiumServer>http://localhost:4723/wd/hub</AppiumServer>
 
     <!-- API -->
-<!--    <urlAPI>http://localhost:3001/</urlAPI>-->
+    <!-- For running API tests on Grafana (in comment) -->
+    <!--    <urlAPI>http://localhost:3001/</url>-->
     <urlAPI>https://reqres.in/</urlAPI>
 
     <!-- Electron -->
