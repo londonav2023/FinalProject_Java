@@ -230,7 +230,7 @@ public class CommonOps extends Base {
 
     @Parameters({"url"})
     @AfterMethod
-    public void afterMethod(String url) {
+    public void afterMethod(@Optional("") String url) {
         if (platform.equalsIgnoreCase("web")) {
             driver.get(url);
         }
@@ -249,7 +249,11 @@ public class CommonOps extends Base {
     }
     @Parameters({"url"})
     @BeforeMethod
-    public void beforeMethod(Method method, String url) {
+    public void beforeMethod(Method method, @Optional("") String url) {
+        if(!url.equals("")) {
+            driver.get(url);
+        }
+
         if(!platform.equalsIgnoreCase("api")) {
             try {
                 MonteScreenRecorder.startRecord(method.getName());
@@ -257,7 +261,7 @@ public class CommonOps extends Base {
                 e.printStackTrace();
             }
         }
-        driver.get(url);
+
     }
 
 }
