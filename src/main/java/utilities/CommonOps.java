@@ -71,7 +71,6 @@ public class CommonOps extends Base {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Long.parseLong(getData("Timeout")), TimeUnit.SECONDS);
         wait = new WebDriverWait(driver, Long.parseLong(getData("Timeout")));
-        driver.get(getData("url"));
 
         /* ADD INIT FUNCTIONS FOR WEB HERE */
 
@@ -229,11 +228,11 @@ public class CommonOps extends Base {
         }
     }
 
+    @Parameters({"url"})
     @AfterMethod
-    public void afterMethod() {
-
+    public void afterMethod(String url) {
         if (platform.equalsIgnoreCase("web")) {
-            driver.get(getData("url"));
+            driver.get(url);
         }
         else if (platform.equalsIgnoreCase("mobile")) {
             mobileDriver.resetApp();
@@ -248,8 +247,9 @@ public class CommonOps extends Base {
             //DO NOTHING
         }
     }
+    @Parameters({"url"})
     @BeforeMethod
-    public void beforeMethod(Method method) {
+    public void beforeMethod(Method method, String url) {
         if(!platform.equalsIgnoreCase("api")) {
             try {
                 MonteScreenRecorder.startRecord(method.getName());
@@ -257,6 +257,7 @@ public class CommonOps extends Base {
                 e.printStackTrace();
             }
         }
+        driver.get(url);
     }
 
 }

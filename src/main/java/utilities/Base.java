@@ -29,6 +29,7 @@ public class Base {
     protected static SoftAssert softAssert;
     protected static Screen screen;
     protected static String platform;
+    protected static String url;
 
     // Web
     protected static WebDriver driver;

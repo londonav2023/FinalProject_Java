@@ -3,20 +3,17 @@
 <suite name="Web Suite" parallel="false">
     <test name="Web Tests">
         <parameter name="PlatformName" value="web" />
+        <parameter name="url" value="https://www.myfitnesspal.com/exercise/lookup/" />
         <classes>
-            <class name="sanity.MyFitnessPalWeb">
-<!--            <class name="sanity.SauceDemoWebDB">-->
-<!--                <methods>-->
-<!--                    <include name="test01_verifyHeader" />-->
-<!--                    <include name="test02_verifyNumberOfResults" />-->
+            <class name="sanity.MyFitnessPalWeb" />
+        </classes>
+    </test>
 
-<!--                    <include name="test01_verifyHeader" />-->
-<!--                    <include name="test02_verifyHeaderDB" />-->
-<!--                    <include name="test03_verifyCountProducts" />-->
-<!--                    <include name="test04_verifyAvailableProduct" />-->
-<!--                    <include name="test05_verifySumOfProducts" />-->
-<!--                </methods>-->
-            </class>
+    <test name="DB Tests">
+        <parameter name="PlatformName" value="web" />
+        <parameter name="url" value="https://www.saucedemo.com/" />
+        <classes>
+            <class name="sanity.SauceDemoWebDB" />
         </classes>
     </test>
 </suite>

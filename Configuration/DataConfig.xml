@@ -12,12 +12,6 @@
     <!-- For running web tests on Grafana (in comment) -->
 <!--    <url>http://localhost:3001/</url>-->
 
-    <!-- For running web tests on myfitnesspal-->
-    <url>https://www.myfitnesspal.com/exercise/lookup/</url>
-
-    <!-- For running web tests on SauceDemo using DB (in comment) -->
-    <!-- <url>https://www.saucedemo.com/</url> -->
-
     <ImageRepo>C:\\Automation\\Projects\\FinalProject\\ImageRepository\\</ImageRepo>
 
     <!-- Data Driven Testing -->
