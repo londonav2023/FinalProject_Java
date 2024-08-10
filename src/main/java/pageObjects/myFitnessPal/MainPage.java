@@ -11,7 +11,7 @@ public class MainPage {
     @FindBy(how = How.XPATH, using = "//iframe[@title='SP Consent Message']")
     private WebElement popupIframe;
 
-    @FindBy(how = How.XPATH, using = "//button[@title='ACCEPT']")
+    @FindBy(how = How.XPATH, using = "//button[@title='Accept All']")
     private WebElement accept_button;
 
     @FindBy(how = How.XPATH, using = "//h1")
@@ -20,10 +20,10 @@ public class MainPage {
     @FindBy(how = How.NAME, using = "searchInput")
     private WebElement search_field;
 
-    @FindBy(how = How.XPATH, using = "//*[contains(@class, 'MuiTypography-root MuiTypography-Body/Regular/LG css-12dz3fe')]")
+    @FindBy(how = How.XPATH, using = "//*[contains(@class, 'css-j4mg9b')]")
     private List<WebElement> results_rows;
 
-    @FindBy(how = How.XPATH, using = "//span[contains(text(),'Swimming laps, freestyle, light/moderate effort')]")
+    @FindBy(how = How.XPATH, using = "//p[contains(text(),'Swimming laps, freestyle, light/moderate effort')]")
     private WebElement link_to_click;
 
     public WebElement getPopupIframe() {
