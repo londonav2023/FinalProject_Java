@@ -17,7 +17,7 @@ public class HowCaloriesPopup {
     @FindBy(how = How.ID, using = ":r1:")
     private WebElement how_long_field;
 
-    @FindBy(how = How.XPATH, using = "//*[contains(@class, 'css-43rjn8')]")
+    @FindBy(how = How.XPATH, using = "//span[@data-testid='result']")
     private WebElement calories_burned_result;
 
     public WebElement getWeight_units_dropdown() {
