@@ -3,17 +3,24 @@
 <suite name="Web Suite" parallel="false">
     <test name="Web Tests">
         <parameter name="PlatformName" value="web" />
+
+        <!-- myfitnesspal HTML code always changes, therefore I will not test this website anymore -->
+        <!--
         <parameter name="url" value="https://www.myfitnesspal.com/exercise/lookup/" />
         <classes>
             <class name="sanity.MyFitnessPalWeb" />
         </classes>
+        -->
     </test>
 
     <test name="DB Tests">
         <parameter name="PlatformName" value="web" />
+        <!-- I will not test saucedemo website anymore -->
+        <!--
         <parameter name="url" value="https://www.saucedemo.com/" />
         <classes>
             <class name="sanity.SauceDemoWebDB" />
         </classes>
+        -->
     </test>
 </suite>

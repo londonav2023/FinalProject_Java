@@ -12,7 +12,7 @@
     <!-- For running web tests on Grafana (in comment) -->
 <!--    <url>http://localhost:3001/</url>-->
 
-    <ImageRepo>C:\\Automation\\Projects\\FinalProject\\ImageRepository\\</ImageRepo>
+    <ImageRepo>C:\\Automation\\FinalProject_Java\\ImageRepository\\</ImageRepo>
 
     <!-- Data Driven Testing -->
     <DDTFile>./DDTFiles/users.csv</DDTFile>
