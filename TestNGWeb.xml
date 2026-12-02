@@ -3,6 +3,10 @@
 <suite name="Web Suite" parallel="false">
     <test name="Web Tests">
         <parameter name="PlatformName" value="web" />
+        <parameter name="url" value="https://londonav2023.github.io/automation_playground_1//" />
+        <classes>
+            <class name="sanity.AutomationPlaygroundOneWeb" />
+        </classes>
 
         <!-- myfitnesspal HTML code always changes, therefore I will not test this website anymore -->
         <!--

@@ -24,9 +24,17 @@ public class ManagePages extends Base{
     }
 
     /* myfitnesspal: Web */
+    /*
     public static void initMyFitness() {
         myFitnessPalMain = PageFactory.initElements(driver, pageObjects.myFitnessPal.MainPage.class);
         myFitnessPalHowCaloriesPopup = PageFactory.initElements(driver, pageObjects.myFitnessPal.HowCaloriesPopup.class);
+    }
+    */
+
+    /* automationplaygroundone: Web */
+    public static void initAutomationOne() {
+        automationPlaygroundOneMain = PageFactory.initElements(driver, pageObjects.automationPlaygroundOne.MainPage.class);
+        automationPlaygroundOneHowCaloriesPopup = PageFactory.initElements(driver, pageObjects.automationPlaygroundOne.HowCaloriesPopup.class);
     }
 
     /* SauceDemo: Web and DB */

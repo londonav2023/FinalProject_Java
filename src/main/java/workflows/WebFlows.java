@@ -11,32 +11,35 @@ import java.util.List;
 
 public class WebFlows extends CommonOps {
     /* My Web and DB Flows */
+    /*
     @Step("Business Flow: Close Popup")
     public static void closePopup(){
         UIActions.switchToIFrame(myFitnessPalMain.getPopupIframe());
         UIActions.click(myFitnessPalMain.getAccept_button());
         UIActions.switchToMainContent();
     }
+    */
 
     @Step("Business Flow: Enter Search Value and Press Enter")
     public static void searchForValue(String searchValue){
-        UIActions.click(myFitnessPalMain.getSearch_field());
-        UIActions.updateText(myFitnessPalMain.getSearch_field(), searchValue);
-        UIActions.insertKey(myFitnessPalMain.getSearch_field(), Keys.ENTER);
+        UIActions.click(automationPlaygroundOneMain.getSearch_field());
+        UIActions.updateText(automationPlaygroundOneMain.getSearch_field(), searchValue);
+        UIActions.insertKey(automationPlaygroundOneMain.getSearch_field(), Keys.ENTER);
     }
 
     @Step("Business Flow: Click on Desired Link")
     public static void clickOnLink() {
-        UIActions.click(myFitnessPalMain.getLink_to_click());
+        UIActions.click(automationPlaygroundOneMain.getLink_to_click());
     }
 
     @Step("Business Flow: Set Up Popup 'How Many Calories Did I Burn?'")
     public static void setupPopup(String weight, String howLong) {
-        UIActions.click(myFitnessPalHowCaloriesPopup.getWeight_units_dropdown());
-        UIActions.click(myFitnessPalHowCaloriesPopup.getKilograms_option());
-        UIActions.clearInputField(myFitnessPalHowCaloriesPopup.getYour_weight_field());
-        UIActions.updateText(myFitnessPalHowCaloriesPopup.getYour_weight_field(), weight);
-        UIActions.updateText(myFitnessPalHowCaloriesPopup.getHow_long_field(), howLong);
+        UIActions.click(automationPlaygroundOneHowCaloriesPopup.getWeight_units_dropdown());
+        UIActions.click(automationPlaygroundOneHowCaloriesPopup.getKilograms_option());
+        UIActions.clearInputField(automationPlaygroundOneHowCaloriesPopup.getYour_weight_field());
+        UIActions.updateText(automationPlaygroundOneHowCaloriesPopup.getYour_weight_field(), weight);
+        UIActions.updateText(automationPlaygroundOneHowCaloriesPopup.getHow_long_field(), howLong);
+        UIActions.click(automationPlaygroundOneHowCaloriesPopup.getBtn_calculate());
     }
 
     @Step("Business Flow: Login to Swag Labs")

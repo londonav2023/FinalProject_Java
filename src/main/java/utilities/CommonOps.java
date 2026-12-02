@@ -75,8 +75,10 @@ public class CommonOps extends Base {
         /* ADD INIT FUNCTIONS FOR WEB HERE */
 
         ManagePages.initGrafana();
-        ManagePages.initMyFitness();
+        ManagePages.initAutomationOne();
+        //ManagePages.initMyFitness();
         ManagePages.initSauceDemo();
+
 
         /* END OF INIT FUNCTIONS FOR WEB */
 

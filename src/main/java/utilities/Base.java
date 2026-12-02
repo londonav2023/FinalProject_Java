@@ -58,8 +58,11 @@ public class Base {
     protected static AddNewUserPage grafanaAddNewUser;
     protected static EditUserPage grafanaEditUser;
     /* My Pages */
-    protected static pageObjects.myFitnessPal.MainPage myFitnessPalMain;
-    protected static pageObjects.myFitnessPal.HowCaloriesPopup myFitnessPalHowCaloriesPopup;
+    //protected static pageObjects.myFitnessPal.MainPage myFitnessPalMain;
+    //protected static pageObjects.myFitnessPal.HowCaloriesPopup myFitnessPalHowCaloriesPopup;
+
+    protected static pageObjects.automationPlaygroundOne.MainPage automationPlaygroundOneMain;
+    protected static pageObjects.automationPlaygroundOne.HowCaloriesPopup automationPlaygroundOneHowCaloriesPopup;
 
     protected static pageObjects.sauceDemo.LoginPage sauceDemoLogin;
 
